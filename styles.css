@@ -565,7 +565,7 @@ p {
 }
 
 .resume-main h1 {
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.75rem;
   color: var(--lagoon);
   font-size: clamp(2.7rem, 5vw, 3.5rem);
 }
