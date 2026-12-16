@@ -394,6 +394,16 @@ p {
   border-top: 1px solid var(--line);
 }
 
+.experiment-section {
+  margin-top: 2.75rem;
+}
+
+.experiment-section > h2 {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-size: 1.75rem;
+}
+
 .work-example {
   display: grid;
   grid-template-columns: minmax(185px, 0.75fr) minmax(0, 1.65fr);
@@ -402,7 +412,8 @@ p {
   border-bottom: 1px solid var(--line);
 }
 
-.work-example > h2 {
+.work-example > h2,
+.work-example > h3 {
   grid-column: 1;
   grid-row: 1 / span 2;
   margin: 0;
@@ -724,7 +735,8 @@ p {
     padding: 1.4rem 0;
   }
 
-  .work-example > h2 {
+  .work-example > h2,
+  .work-example > h3 {
     grid-column: 1;
     grid-row: auto;
     font-size: 1.4rem;
