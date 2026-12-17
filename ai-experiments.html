@@ -41,226 +41,161 @@
     a { color: var(--lagoon); text-underline-offset: .2em; }
     a:hover { color: var(--rosewood); }
     :focus-visible { outline: 3px solid var(--lagoon); outline-offset: 3px; }
-    .wrap { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
+    .wrap { width: min(760px, 100% - 40px); margin: auto; }
+    body { font-size: 1.125rem; line-height: 1.55; overflow-wrap: anywhere; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+    header { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    header strong::before { content: ""; display: inline-block; width: .65em; height: .65em; background: var(--seafoam); border-radius: 50%; margin-right: .5em; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.65rem); max-width: 21ch; margin: 14px 0 20px; }
+    h1 span { color: var(--lagoon); }
+    h2 { font-size: clamp(1.55rem, 4vw, 2rem); }
+    h3 { font-size: 1.45rem; margin-bottom: 12px; }
+    p { max-width: 64ch; }
+    p + p { margin-top: .75rem; }
+    .intro { padding: clamp(32px, 5vw, 56px) 0 26px; }
+    .label, .meta, figcaption { font-size: .95rem; color: var(--slate); }
+    .label { font-weight: 700; color: var(--lagoon); margin-bottom: 10px; }
+    .intro .label { color: var(--rosewood); }
+    .intro .label::before { content: ""; display: inline-block; width: 2rem; height: 4px; background: var(--apricot); vertical-align: middle; margin-right: .7rem; }
+    article, .explore, .queue { padding: 36px 0; border-top: 1px solid var(--line); }
+    #account { scroll-margin-top: 70px; font-size: clamp(1.8rem, 4.5vw, 2.4rem); }
+    .meta { margin-top: 6px; }
+    .step { margin-top: 42px; padding-left: 54px; position: relative; }
+    .number { position: absolute; left: 0; top: 2px; color: var(--lagoon); font-size: 1rem; font-weight: 700; border-bottom: 3px solid var(--seafoam); }
+    #jump { min-height: 44px; margin-top: 8px; font-size: 1rem; text-decoration: underline; text-underline-offset: .22em; }
+    #queue-heading { scroll-margin-top: 24px; }
+    .step:first-of-type h3 { font-size: clamp(1.6rem, 3vw, 2rem); color: var(--rosewood); }
+    .comparison { max-width: 34rem; margin-top: 18px; }
+    .comparison strong { color: var(--lagoon); font-size: 1.25rem; }
+    .track { background: var(--line); height: 10px; margin: 10px 0 6px; print-color-adjust: exact; }
+    .track span { display: block; background: var(--lagoon); height: 100%; }
+    .remainder { text-align: right; font-size: .94rem; color: var(--slate); }
+    .program { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .program h4 { font-size: 1.08rem; margin-bottom: 4px; }
+    .program p { font-size: 1rem; color: var(--slate); }
+    .step p strong { color: var(--lagoon); }
+    .question { border-color: var(--apricot); }
+    .question figcaption { margin-bottom: 6px; }
+    .question blockquote { color: var(--lagoon); margin: 0; text-wrap: balance; }
+    .step details { margin-top: 6px; }
+    .step p, .intro p { text-wrap: pretty; }
+    @media (forced-colors: active) {
+      .track { outline: 1px solid CanvasText; }
+      .track span { border-bottom: 10px solid CanvasText; }
     }
-    .topbar .wrap {
-      min-height: 56px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
+    figure { border-left: 4px solid var(--seafoam); padding-left: 22px; margin: 22px 0; }
+    blockquote { margin: 0 0 8px; font-size: 1.28rem; line-height: 1.4; font-weight: 500; }
+    .decision { font-size: clamp(1.55rem, 4vw, 2rem); color: var(--lagoon); }
+    .explore h2, .queue h2 { margin-bottom: 20px; }
+    details { font-size: 1rem; }
+    details + details, .case-button, footer { border-top: 1px solid var(--line); }
+    summary, button { cursor: pointer; color: var(--lagoon); font-weight: 700; }
+    summary { list-style: none; display: flex; gap: 1em; align-items: center; justify-content: space-between; padding: 13px 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; content: "+" / ""; font-size: 1.4rem; line-height: 1; }
+    details[open] > summary::after { content: "−"; content: "−" / ""; }
+    details[open] > summary .show, details:not([open]) > summary .hide { display: none; }
+    .body { padding-bottom: 20px; }
+    .body h4 { margin-top: 16px; }
+    ul { margin: 6px 0 14px; padding-left: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; margin-top: 12px; }
+    th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+    .excluded { background: var(--blush); color: var(--rosewood); }
+    button { background: none; padding: 0; border: 0; min-height: 44px; text-align: left; }
+    .case-button { width: 100%; display: grid; grid-template-columns: 36% 1fr auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
+    .hint { color: var(--slate); font-weight: 400; }
+    .arrow { font-size: 1.4rem; }
+    summary:hover, button:hover { color: var(--rosewood); text-decoration: underline; text-underline-offset: .2em; }
+    footer { align-items: baseline; padding-bottom: 36px; }
+    footer details { flex: 1; }
+    footer summary { width: fit-content; }
+    footer button { flex: none; }
+    @media (max-width: 600px) {
+      body { font-size: 1.06rem; }
+      .step { padding: 0; margin-top: 34px; }
+      .number { position: static; display: inline-block; margin-bottom: 10px; }
+      .case-button { grid-template-columns: 1fr auto; gap: 4px; }
+      .arrow { grid-area: 1 / 2 / 3; }
+      table { table-layout: fixed; font-size: .875rem; }
+      th, td { padding: 6px 2px; }
+      footer { display: block; }
     }
-    .byline { font-size: .9rem; color: var(--slate); }
-    .byline strong { color: var(--ink); font-weight: 600; }
-    .persistent-label {
-      display: inline-flex;
-      align-items: center;
-      color: var(--rosewood);
-      background: var(--blush);
-      border: 1px solid #e5c5b8;
-      padding: 5px 11px;
-      border-radius: 100px;
-      font-size: .88rem;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .hero { padding: 34px 0 25px; }
-    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 600; margin: 0; max-width: 800px; }
-    .hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 14px; }
-    .hero-bottom p { margin: 0; color: var(--slate); max-width: 730px; font-size: 1rem; }
-    .print-button {
-      flex: none;
-      color: var(--lagoon);
-      background: var(--white);
-      border: 1px solid var(--lagoon);
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-weight: 600;
-      font-size: .9rem;
-      min-height: 44px;
-      cursor: pointer;
-    }
-    .print-button:hover { background: var(--mint); }
-    .main-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
-    .panel { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 5px 18px rgba(15,34,41,.035); }
-    .queue { padding: 17px; }
-    .queue-head { padding: 3px 3px 14px; }
-    h2 { font-size: 1.18rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.25; margin: 0; }
-    .case-list { display: grid; gap: 8px; }
-    .case-button {
-      width: 100%;
-      text-align: left;
-      background: var(--white);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 12px 11px;
-      cursor: pointer;
-      display: grid;
-      gap: 5px;
-      min-height: 104px;
-    }
-    .case-button:hover { background: var(--sand); }
-    .case-button[aria-current="true"] { background: var(--mint); border-color: var(--lagoon); box-shadow: inset 3px 0 0 var(--lagoon); }
-    .case-top { display: grid; gap: 2px; }
-    .case-name { font-size: .94rem; font-weight: 600; line-height: 1.25; }
-    .case-route { color: var(--lagoon); font-size: .88rem; font-weight: 600; }
-    .case-summary { color: var(--slate); font-size: .88rem; line-height: 1.35; }
-    .detail { padding: 24px 26px 25px; }
-    .detail-meta { color: var(--slate); font-size: .9rem; font-weight: 500; margin: 0 0 7px; }
-    .detail-head { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
-    .detail-title { font-size: clamp(1.4rem, 2.5vw, 1.85rem); letter-spacing: -.035em; font-weight: 600; line-height: 1.2; margin: 0; }
-    .route-pill { flex: none; background: var(--mint); color: var(--lagoon); font-size: .86rem; font-weight: 600; border-radius: 100px; padding: 6px 10px; }
-    .route-pill.blocker { background: var(--blush); color: var(--rosewood); }
-    .signal-source { color: var(--slate); font-size: .85rem; margin: 7px 0 0; }
-    .logic-note { margin: 11px 0 0; color: var(--slate); font-size: .88rem; }
-    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 0; margin: 11px 0 0; list-style: none; }
-    .checks li { font-size: .88rem; line-height: 1.4; padding-left: 18px; position: relative; }
-    .checks li::before { content: "□"; position: absolute; left: 0; top: -1px; color: var(--lagoon); }
-    .muted { color: var(--slate); }
-    .below { margin: 20px 0 55px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .below .panel { padding: 20px 23px; }
-    .below h2 { font-size: 1.08rem; }
-    .below p, .below li { font-size: .9rem; color: var(--slate); line-height: 1.47; }
-    .below p { margin: 8px 0 0; }
-    .below ol { margin: 10px 0 0; padding-left: 19px; }
-    .below li + li { margin-top: 6px; }
-    .disclosure { border-top: 1px solid var(--line); margin-top: 17px; }
-    .disclosure summary { display: flex; align-items: center; min-height: 48px; padding: 10px 0; color: var(--ink); cursor: pointer; font-size: .95rem; font-weight: 600; list-style: none; }
-    .disclosure summary::-webkit-details-marker { display: none; }
-    .disclosure summary:hover { color: var(--lagoon); }
-    .disclosure-body { padding: 5px 0 14px; }
-    .disclosure-body h3 { font-size: 1rem; margin: 17px 0 5px; }
-    .disclosure-body h3:first-child { margin-top: 0; }
-    .disclosure-body p { margin: 5px 0; font-size: .9rem; line-height: 1.45; }
-    .main-signal { margin: 13px 0 0; font-size: 1rem; font-weight: 600; line-height: 1.45; }
-    .decision-why { margin: 8px 0 0; font-size: .95rem; line-height: 1.45; }
-    .owner-line { margin: 13px 0 0; font-size: .9rem; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    .table-scroll { overflow-x: auto; margin-top: 11px; }
-    table { width: 100%; border-collapse: collapse; font-size: .86rem; text-align: left; }
-    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-    th { color: var(--slate); font-weight: 600; }
-    tr.excluded td { color: var(--slate); }
-    .data-caption { font-size: .88rem !important; }
-    footer { border-top: 1px solid var(--line); background: var(--white); padding: 14px 0 18px; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
-    footer p { margin: 0; color: var(--slate); font-size: .85rem; line-height: 1.4; }
-    @media (max-width: 1020px) {
-      .main-grid { grid-template-columns: 240px minmax(0,1fr); gap: 14px; }
-      .detail { padding: 21px; }
-    }
-    @media (max-width: 720px) {
-      .wrap { width: min(600px, calc(100% - 28px)); }
-      .topbar .wrap { min-height: 50px; }
-      .byline { font-size: .86rem; }
-      .byline-sub { display: none; }
-      .persistent-label { font-size: .84rem; padding: 5px 9px; }
-      .hero { padding: 24px 0 20px; }
-      .hero-bottom { display: block; }
-      .print-button { margin-top: 14px; }
-      .main-grid { grid-template-columns: minmax(0, 1fr); }
-      .queue { padding: 12px; }
-      .queue-head { padding: 4px 4px 10px; }
-      .case-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .detail { padding: 20px 17px; }
-      .detail-head { display: block; }
-      .route-pill { display: inline-block; margin-top: 10px; }
-      .below { grid-template-columns: 1fr; }
-      .checks { grid-template-columns: 1fr; }
-      .below { gap: 14px; }
-      footer .wrap { display: block; }
-    }
-    @media (max-width: 500px) {
-      .case-list { grid-template-columns: 1fr; }
-      .case-button { min-height: 0; }
-    }
-    @media (max-width: 360px) {
-      .topbar .wrap { display: block; padding: 8px 0; }
-      .persistent-label { width: max-content; margin-top: 5px; }
-    }
+    @page { margin: .45in; }
     @media print {
-      @page { size: landscape; margin: 13mm; }
-      body { background: var(--white); font-size: 11pt; }
-      .wrap { width: 100%; }
-      .topbar { border-bottom: 1px solid var(--line); }
-      .topbar .wrap { min-height: 28px; }
-      .hero { padding: 13px 0 15px; }
-      h1 { font-size: 24pt; }
-      .hero-bottom p { max-width: none; }
-      .print-button, .queue, .below, .disclosure summary { display: none !important; }
-      .main-grid { display: block; }
-      .panel { box-shadow: none; }
-      .detail { padding: 16px 18px; }
-      footer { margin-top: 13px; }
-      footer .wrap { display: block; }
+      body.wrap { width: 100%; background: white; font-size: 11pt; line-height: 1.32; }
+      header a, .intro, .queue, footer, summary::after, .explore > details:not(.disclosure),
+      summary .hide, summary .show { display: none; }
+      header, article, .explore { padding: 6px 0; }
+      p, .comparison { max-width: none; }
+      tr, figure, .program, .comparison { break-inside: avoid; }
+      .step { margin-top: 14px; padding-left: 36px; }
+      #account, .step:first-of-type h3, .decision, h2, h3 { font-size: 14pt; margin-bottom: 5px; }
+      .body, details, table, .program p, .meta, .label, figcaption { font-size: 10pt; }
+      .body { padding-bottom: 4px; }
+      .body h4, .comparison, p + p, .program { margin-top: 6px; }
+      .program, summary { padding: 6px 0 0; }
+      summary { display: block; margin-bottom: 4px; }
+      summary::first-letter { text-transform: uppercase; }
+      figure { margin: 8px 0; }
+      blockquote { font-size: 12pt; margin-bottom: 2px; }
+      .explore { break-inside: avoid; border: none; }
+      .step:last-of-type, details { break-inside: avoid; }
+      th, td { padding-block: 5px; }
+      h2, h3, summary { break-after: avoid; }
     }
   </style>
 </head>
-<body>
-  <div class="topbar">
-    <div class="wrap">
-      <div class="byline"><strong>Clea Mahoney</strong><span class="byline-sub"> · Product education concept</span></div>
-      <div class="persistent-label">Fictional demo</div>
-    </div>
-  </div>
-  <main class="wrap">
-    <header class="hero">
-      <h1>From adoption signal to next touch.</h1>
-      <div class="hero-bottom">
-        <p>An established account has not used a feature that similar accounts use; account context determines the next step.</p>
-        <button class="print-button" type="button" id="print-button">Print selected case</button>
-      </div>
-    </header>
-    <p id="selection-status" class="sr-only" aria-live="polite"></p>
-    <div class="main-grid">
-      <aside class="panel queue" aria-labelledby="queue-heading">
-        <div class="queue-head">
-          <h2 id="queue-heading">Triage queue</h2>
+<body class="wrap">
+  <header>
+    <strong>Clea Mahoney</strong>
+    <a href="index.html" target="_blank" rel="noopener">Portfolio ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="label">Product education · Fictional prototype</p>
+      <h1>When does a customer <span>actually need a nudge?</span></h1>
+      <p>I built this example to show how I’d decide what to teach in maintenance software. A gap in usage tells me where to look. What the customer is trying to do tells me whether a lesson would help.</p>
+      <p class="meta">All accounts and activity are fictional. No customer outcomes were measured.</p>
+      <button type="button" id="jump" aria-controls="case-list">Explore the other three cases ↓</button>
+    </section>
+    <noscript>Enable JavaScript to explore the four fictional cases.</noscript>
+    <article id="case-detail" aria-labelledby="account"></article>
+    <section class="explore">
+      <h2>Behind the decision</h2>
+      <div id="evidence"></div>
+      <details id="peer-details" class="disclosure">
+        <summary>Evidence from comparable accounts</summary>
+        <div class="body">
+          <p id="peer-description"></p>
+          <table aria-describedby="peer-description">
+            <thead><tr><th scope="col">Record</th><th scope="col">Months live</th><th scope="col">Eligible</th><th scope="col">Actions in 30 days</th></tr></thead>
+            <tbody id="peer-table"></tbody>
+          </table>
         </div>
-        <div class="case-list" id="case-list"></div>
-      </aside>
-      <article class="panel detail" id="case-detail"></article>
-    </div>
-    <div class="below">
-      <section class="panel" aria-labelledby="method-heading">
-        <h2 id="method-heading">How cases enter the queue and get routed</h2>
-        <ol>
-          <li>Compare accounts in the same sector with the same feature, access for the right user, and at least 12 months live.</li>
-          <li>Each example has eight comparable accounts. At least 60% completed a qualifying action in the last 30 days. A real cutoff would need a larger, validated set.</li>
-          <li>Flag an eligible account with zero qualifying actions and a relevant workflow or recent human signal. Check the cause and assign an owner before outreach.</li>
-          <li>Fix blockers first. Have a person review sensitive account context. Otherwise, use an in-app guide if the relevant user was active in the last seven days, or approved email if not.</li>
-        </ol>
-        <details id="peer-details" class="disclosure">
-          <summary>Show comparable account records and eligibility</summary>
-          <div class="disclosure-body">
-            <p id="peer-description" class="data-caption"></p>
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th scope="col">Account record</th><th scope="col">Months live</th><th scope="col">Eligible</th><th scope="col">Actions in 30 days</th></tr></thead>
-                <tbody id="peer-table"></tbody>
-              </table>
-            </div>
-          </div>
-        </details>
-      </section>
-      <section class="panel" aria-labelledby="limits-heading">
-        <h2 id="limits-heading">Before using this with real accounts</h2>
-        <p>Product would check feature access, event definitions, and whether comparable accounts have similar workflows and size. A customer-facing team would assign a reviewer for sensitive outreach. Product Enablement would govern the nudge, and Technical Writing would address repeat findability problems.</p>
-        <p>Before adding a reusable guide or webinar to the roadmap, the team would weigh affected accounts, task impact, and effort.</p>
-        <p>The likely inputs are product events, account access, Customer Success notes, and support themes. The exact systems and joins would need checking.</p>
-      </section>
-    </div>
+      </details>
+      <details>
+        <summary>How cases enter the queue</summary>
+        <div class="body">
+          <p>I use fixed rules for the comparison. I match accounts by sector and feature, then check for at least 12 months of product use and access for the right role.</p>
+          <p>I’d flag an account with related activity or a relevant note if it skipped an action that at least 60% of eight or more eligible peers completed in 30 days.</p>
+          <p>The rules suggest a next step. A person needs to check the context and approve outreach. I’d fix blockers first, review sensitive cases individually, then consider in-app help for someone active in the last seven days or approved email for someone away longer.</p>
+        </div>
+      </details>
+    </section>
+    <section class="queue">
+      <h2 id="queue-heading" tabindex="-1">What would change for another customer?</h2>
+      <div id="case-list"></div>
+    </section>
   </main>
   <footer>
-    <div class="wrap">
-      <p>Concept by Clea Mahoney.</p>
-    </div>
+    <details>
+      <summary>Concept limitations</summary>
+      <p>This fictional exercise uses an illustrative threshold. Before using it with customers, I’d validate the comparison with a larger sample, check feature access and event definitions, and agree on who reviews outreach.</p>
+    </details>
+    <button type="button" id="print-button">Print case</button>
   </footer>
-  <noscript><p class="wrap">Enable JavaScript in your browser to switch between the four cases.</p></noscript>
   <script>
     "use strict";
     const groups = {
@@ -310,18 +245,36 @@
     const cases = [
       {
         id:"alder-valley-health-network",name:"Alder Valley Health Network",group:"health-report",segment:"Healthcare",months:28,feature:"Reporting",
+        shortName:"Alder Valley",
+        program:"If several teams can find reporting but struggle to save a reusable report, I’d test a short exercise with one team first. Can they repeat the task next month without help?",
+        metric:"reports saved",
+        question:"What was Alder trying to do?",
+        interpretation:"Alder has already explored reporting. Before offering a tour, I’d find out whether the team can get the figures it needs each month.",
+        recommendation:"Alder has no assigned advisor. I’d ask a customer-facing reviewer to confirm that reporting fits the task, check who should receive the invitation and approve the wording before reaching out.",
+        opener:"“What do you need to show each month? How do you pull it together today?”",
+        followUp:"If reporting fits, I’d show the lead how to build a report they can save for the next review. If a required figure is missing, I’d bring that gap to Product before offering training.",
+        backupLabel:"the backup if a reviewer isn’t available soon",
+        caution:"A message view doesn’t count. A first save shows use, but it can’t tell us whether the conversation caused it.",
         headline:"Reporting may answer a need raised in a customer call.",
         recipient:"Facilities reporting lead, once a reviewer confirms the right person",
         actions:0,workflowActions:7,workflowLabel:"report-area views or exports",lastActiveDays:2,entitled:true,roleAccess:true,
         noteKind:"competitive",noteAgeDays:4,hasAssignedCS:false,
         note:"We are comparing other options for our monthly reporting work.",
-        noteSource:"Example Customer Success call note · 4 days old · No assigned advisor",
-        touchCheck:"a reviewer spoke with the confirmed reporting lead",
-        actionLabel:"a first report saved within 30 days",
+        noteSource:"Example Customer Success call note · 4 days old",
+        touchCheck:"the reviewer spoke with Alder’s reporting lead",
+        actionLabel:"Alder’s first saved report within 30 days after that conversation",
         preview:"You mentioned reviewing options for your monthly reporting work. We may have a reporting workflow worth looking at together. Would a short walkthrough using your reporting task be useful?"
       },
       {
         id:"morrow-ridge-components",name:"Morrow Ridge Components",group:"manufacturing-import",segment:"Manufacturing",months:31,feature:"Asset import",
+        shortName:"Morrow Ridge",
+        program:"If several admins still misread the same field after the fix, I’d test a worked example alongside that field and track successful imports.",
+        metric:"completed imports",
+        question:"Where did the import stop?",
+        interpretation:"Before writing a guide, I’d find out whether the import rejected valid data or the instructions left the mapping unclear.",
+        recommendation:"I’d ask Product to reproduce the error and Technical Writing to check the field instructions. I’d have the admin retry the import before recommending it to the team.",
+        backupLabel:"the backup if the fix takes time",
+        caution:"Closing the ticket alone wouldn’t show that the import worked.",
         headline:"An asset import blocker is preventing use.",
         recipient:"Product owner and technical writer; affected asset admin for validation",
         actions:0,workflowActions:4,workflowLabel:"import attempts",lastActiveDays:3,entitled:true,roleAccess:true,
@@ -334,6 +287,14 @@
       },
       {
         id:"westhaven-county-facilities",name:"Westhaven County Facilities",group:"public-pm",segment:"Public sector",months:24,feature:"Preventive maintenance scheduling",
+        shortName:"Westhaven",
+        program:"I’d randomly offer the guide to half the eligible planners. After 30 days, I’d compare the share in each group who created their first schedule.",
+        metric:"preventive maintenance schedules created",
+        question:"Where could an example help?",
+        interpretation:"The scheduling page is a good place to test a short example while a planner is setting up recurring work.",
+        recommendation:"I’d show an eligible planner how to turn a monthly task into a recurring schedule. I’d get the placement approved, limit repeats and stop showing the guide once the planner creates a schedule.",
+        backupLabel:"the backup if targeting isn’t possible",
+        caution:"A guide view alone wouldn’t count.",
         headline:"Preventive maintenance scheduling may help an active user.",
         recipient:"Maintenance planner with scheduling access",
         actions:0,workflowActions:9,workflowLabel:"scheduling page visits",lastActiveDays:1,entitled:true,roleAccess:true,
@@ -346,6 +307,14 @@
       },
       {
         id:"cedarfield-university",name:"Cedarfield University",group:"highered-report",segment:"Higher education",months:20,feature:"Reporting",
+        shortName:"Cedarfield",
+        program:"If other teams also assemble monthly figures by hand, I’d pilot a live session where each admin saves a report and checks it against their usual figures.",
+        metric:"reports saved",
+        question:"How does the team prepare its figures?",
+        interpretation:"An in-app tip could sit unseen while the team prepares its monthly figures.",
+        recommendation:"I’d confirm the reporting admin, email owner and contact preferences. If reporting fits, I’d offer to show the admin how to save the figures they need for the next review in a report.",
+        backupLabel:"the backup if email isn’t approved",
+        caution:"Email delivery alone wouldn’t count.",
         headline:"Reporting may save a monthly manual step.",
         recipient:"Facilities reporting admin, after confirming the right contact",
         actions:0,workflowActions:2,workflowLabel:"report-area views",lastActiveDays:26,entitled:true,roleAccess:true,
@@ -439,31 +408,41 @@
       parent.appendChild(item);
       return item;
     }
+    function labelControl(summary, topic) {
+      const label = add(summary, "span");
+      add(label, "span", "show", "Show ");
+      add(label, "span", "hide", "Hide ");
+      label.append(topic);
+    }
+    document.querySelectorAll("summary").forEach(function(summary) {
+      const topic = summary.textContent;
+      summary.replaceChildren();
+      labelControl(summary, topic[0].toLowerCase() + topic.slice(1));
+    });
     function disclosure(parent, topic) {
       const panel = add(parent, "details", "disclosure");
-      const control = add(panel, "summary", "", "Show " + topic);
-      panel.addEventListener("toggle", function() {
-        control.textContent = (panel.open ? "Hide " : "Show ") + topic;
-      });
-      return add(panel, "div", "disclosure-body");
+      labelControl(add(panel, "summary"), topic);
+      return add(panel, "div", "body");
     }
+    document.getElementById("jump").addEventListener("click", function() {
+      const heading = document.getElementById("queue-heading");
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"start", behavior:"instant"});
+    });
     function renderQueue(selectedId) {
       caseList.replaceChildren();
       cases.forEach(function(account) {
-        const result = routeFor(account, comparison(account));
+        if (account.id === selectedId) return;
         const button = add(caseList, "button", "case-button");
         button.type = "button";
-        button.setAttribute("aria-current", String(account.id === selectedId));
-        button.setAttribute("aria-label", "Show " + account.name + ": " + result.short);
-        const row = add(button, "span", "case-top");
-        add(row, "span", "case-name", account.name);
-        add(row, "span", "case-route", result.short);
-        add(button, "span", "case-summary", account.headline);
+        add(button, "span", "", account.name);
+        add(button, "span", "hint", account.headline);
+        add(button, "span", "arrow", "→").setAttribute("aria-hidden", "true");
         button.addEventListener("click", function() { window.location.hash = account.id; });
       });
     }
     function renderPeers(account, stats) {
-      peerDescription.textContent = groups[account.group].label + ". Eligible = at least 12 months live, feature enabled, and a relevant user able to open it. Qualifying action = at least one " + groups[account.group].event + " in the last 30 days.";
+      peerDescription.textContent = groups[account.group].label + ". Eligible accounts have been live for at least 12 months. Both the account and the relevant user need feature access. Each action counts one " + groups[account.group].event + " in the last 30 days.";
       peerTable.replaceChildren();
       stats.records.forEach(function(peer) {
         const row = add(peerTable, "tr", eligible(peer) ? "" : "excluded");
@@ -477,56 +456,97 @@
         add(row, "td", "", String(peer.actions));
       });
     }
+    function step(number, title) {
+      const section = add(detail, "section", "step");
+      add(section, "span", "number", "0" + number).setAttribute("aria-hidden", "true");
+      add(section, "h3", number === 3 ? "decision" : "", title);
+      return section;
+    }
     function renderDetail(account, stats, result) {
       detail.replaceChildren();
-      add(detail, "p", "detail-meta", account.name + " · " + account.segment + " · " + account.months + " months live");
-      const header = add(detail, "div", "detail-head");
-      add(header, "h2", "detail-title", result.title);
-      add(header, "span", "route-pill" + (result.blocker ? " blocker" : ""), result.short);
-      add(detail, "p", "main-signal", stats.used.length + " of " + stats.comparable.length + " comparable accounts " + groups[account.group].action + " in 30 days; this account had none.");
-      add(detail, "p", "decision-why", result.why);
-      add(detail, "p", "owner-line", "Next owner: " + result.owner);
+      add(detail, "p", "label", "From the fictional triage queue");
+      const heading = add(detail, "h2", "", account.name);
+      heading.id = "account";
+      heading.tabIndex = -1;
+      add(detail, "p", "meta", account.segment + " · " + account.months + " months live");
 
-      const choices = disclosure(detail, "route choices and trade-offs");
-      add(choices, "h3", "", "Recommended route trade-off");
+      const signal = step(1, account.actions + " " + account.metric + " in 30 days");
+      add(signal, "p", "", "I compared " + account.shortName + " with established accounts in the same sector whose users also had access to " + account.feature.toLowerCase() + ".");
+      const comparison = add(signal, "div", "comparison");
+      const peers = add(comparison, "p");
+      add(peers, "strong", "", stats.used.length + " of " + stats.comparable.length);
+      peers.append(" comparable accounts " + groups[account.group].action + " in the same 30 days.");
+      const track = add(comparison, "div", "track");
+      track.setAttribute("aria-hidden", "true");
+      add(track, "span").style.width = (100 * stats.share) + "%";
+      add(comparison, "div", "remainder", (stats.comparable.length - stats.used.length) + " did not");
+
+      const context = step(2, account.question);
+      const activity = add(context, "p");
+      activity.append(account.shortName + " had ");
+      add(activity, "strong", "", account.workflowActions + " " + account.workflowLabel);
+      activity.append(" in that period. The relevant user was last active " + (account.lastActiveDays === 1 ? "yesterday." : account.lastActiveDays + " days ago."));
+      if (account.noteKind === "none") {
+        add(context, "p", "", account.note);
+      } else {
+        const quote = add(context, "figure");
+        add(quote, "blockquote", "", "“" + account.note + "”");
+        add(quote, "figcaption", "", account.noteSource);
+      }
+      add(context, "p", "", account.interpretation);
+
+      const decision = step(3, result.title);
+      add(decision, "p", "", account.recommendation);
+      if (account.opener) {
+        const conversation = add(decision, "figure", "question");
+        add(conversation, "figcaption", "", "How the reviewer could open the conversation");
+        add(conversation, "blockquote", "", account.opener);
+        add(decision, "p", "", account.followUp);
+      }
+      const backup = disclosure(decision, account.backupLabel);
+      add(backup, "h4", "", "When to consider it");
+      add(backup, "p", "", result.backupWhen);
+      add(backup, "h4", "", "Backup option");
+      add(backup, "p", "", result.backup);
+      add(backup, "p", "meta", "Backup owner · " + result.backupOwner);
+      add(backup, "p", "", result.backupTradeoff);
+
+      const measure = step(4, "How I’d measure it");
+      const outcome = add(measure, "p");
+      outcome.append("I’d check that " + account.touchCheck + ". Then I’d look for ");
+      add(outcome, "strong", "", account.actionLabel + ".");
+      add(measure, "p", "meta", account.caution);
+      const program = add(measure, "div", "program");
+      add(program, "h4", "", "When would I teach this more broadly?");
+      add(program, "p", "", account.program);
+
+      const evidence = document.getElementById("evidence");
+      evidence.replaceChildren();
+      const choices = disclosure(evidence, "checks and " + result.type.toLowerCase());
+      add(choices, "p", "", result.short + " · " + result.owner);
       add(choices, "p", "", result.tradeoff);
-      add(choices, "h3", "", "Backup option");
-      add(choices, "p", "", "Use when: " + result.backupWhen);
-      add(choices, "p", "", result.backup);
-      add(choices, "p", "", "Backup owner: " + result.backupOwner);
-      add(choices, "p", "", "Trade-off: " + result.backupTradeoff);
-      add(choices, "h3", "", "Who would receive the primary route");
-      add(choices, "p", "", account.recipient + ".");
-      add(choices, "h3", "", result.type);
-      add(choices, "p", "", account.preview);
-
-      const evidence = disclosure(detail, "evidence, checks, and measurement");
-      add(evidence, "h3", "", "Related activity");
-      add(evidence, "p", "", account.workflowActions + " " + account.workflowLabel + " in 30 days. Relevant user last active " + account.lastActiveDays + (account.lastActiveDays === 1 ? " day" : " days") + " ago.");
-      add(evidence, "h3", "", "Customer context");
-      add(evidence, "p", "", account.noteKind === "none" ? account.note : "“" + account.note + "”");
-      add(evidence, "p", "signal-source", account.noteSource);
-      add(evidence, "p", "logic-note", "Nonuse does not prove the customer is unaware.");
-      add(evidence, "h3", "", "Checks before acting");
-      const checks = add(evidence, "ul", "checks");
+      const checks = add(choices, "ul");
       result.checks.forEach(function(check) { add(checks, "li", "", check); });
-      add(evidence, "h3", "", "What to measure");
-      add(evidence, "p", "", "First confirm " + account.touchCheck + ". Then look for " + account.actionLabel + ".");
-      add(evidence, "p", "muted", result.blocker ? "A closed support ticket alone is not proof of sustained use or improved renewal." : "A message delivered, guide viewed, or later renewal alone does not show that this touch changed product use.");
+      add(choices, "h4", "", "Intended recipient");
+      add(choices, "p", "", account.recipient);
+      add(choices, "h4", "", result.type + " for review");
+      add(choices, "p", "", account.preview);
+      peerDetails.open = false;
       renderPeers(account, stats);
     }
     function render() {
-      const requested = decodeURIComponent(window.location.hash.slice(1));
-      const account = cases.find(function(item) { return item.id === requested; }) || cases[0];
+      const requested = window.location.hash.slice(1);
+      const account = cases.find(item => item.id === requested) || cases[0];
       const stats = comparison(account);
       renderQueue(account.id);
       renderDetail(account, stats, routeFor(account, stats));
-      document.getElementById("selection-status").textContent = "Showing " + account.name + ".";
     }
     document.getElementById("print-button").addEventListener("click", function() { window.print(); });
-    window.addEventListener("hashchange", render);
-    peerDetails.addEventListener("toggle", function() {
-      peerDetails.querySelector("summary").textContent = (peerDetails.open ? "Hide " : "Show ") + "comparable account records and eligibility";
+    window.addEventListener("hashchange", function() {
+      render();
+      const heading = document.getElementById("account");
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"start", behavior:"instant"});
     });
     let printStates = [];
     window.addEventListener("beforeprint", function() {
