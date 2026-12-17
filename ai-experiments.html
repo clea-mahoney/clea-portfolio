@@ -43,7 +43,7 @@
     :focus-visible { outline: 3px solid var(--lagoon); outline-offset: 3px; }
     .wrap { width: min(760px, 100% - 40px); margin: auto; }
     body { font-size: 1.125rem; line-height: 1.55; overflow-wrap: anywhere; }
-    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1rem; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1rem; }
     header { padding: 18px 0; border-bottom: 1px solid var(--line); }
     header strong::before { content: ""; display: inline-block; width: .65em; height: .65em; background: var(--seafoam); border-radius: 50%; margin-right: .5em; }
     h1, h2, h3, h4, p { margin: 0; }
@@ -54,7 +54,7 @@
     h3 { font-size: 1.45rem; margin-bottom: 12px; }
     p { max-width: 64ch; }
     p + p { margin-top: .75rem; }
-    .intro { padding: clamp(32px, 5vw, 56px) 0 26px; }
+    .intro { padding: clamp(32px, 5vw, 56px) 0 36px; }
     .label, .meta, figcaption { font-size: .95rem; color: var(--slate); }
     .label { font-weight: 700; color: var(--lagoon); margin-bottom: 10px; }
     .intro .label { color: var(--rosewood); }
@@ -62,24 +62,25 @@
     article, .explore, .queue { padding: 36px 0; border-top: 1px solid var(--line); }
     #account { scroll-margin-top: 70px; font-size: clamp(1.8rem, 4.5vw, 2.4rem); }
     .meta { margin-top: 6px; }
-    .step { margin-top: 42px; padding-left: 54px; position: relative; }
-    .number { position: absolute; left: 0; top: 2px; color: var(--lagoon); font-size: 1rem; font-weight: 700; border-bottom: 3px solid var(--seafoam); }
-    #jump { min-height: 44px; margin-top: 8px; font-size: 1rem; text-decoration: underline; text-underline-offset: .22em; }
-    #queue-heading { scroll-margin-top: 24px; }
+    .step { margin-top: 36px; }
+    .step:first-of-type { margin-top: 26px; }
     .step:first-of-type h3 { font-size: clamp(1.6rem, 3vw, 2rem); color: var(--rosewood); }
     .comparison { max-width: 34rem; margin-top: 18px; }
     .comparison strong { color: var(--lagoon); font-size: 1.25rem; }
-    .track { background: var(--line); height: 10px; margin: 10px 0 6px; print-color-adjust: exact; }
+    .track { background: var(--line); height: 10px; margin: 10px 0 6px; }
     .track span { display: block; background: var(--lagoon); height: 100%; }
-    .remainder { text-align: right; font-size: .94rem; color: var(--slate); }
-    .program { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .program h4 { font-size: 1.08rem; margin-bottom: 4px; }
-    .program p { font-size: 1rem; color: var(--slate); }
-    .step p strong { color: var(--lagoon); }
     .question { border-color: var(--apricot); }
     .question figcaption { margin-bottom: 6px; }
-    .question blockquote { color: var(--lagoon); margin: 0; text-wrap: balance; }
-    .step details { margin-top: 6px; }
+    .question blockquote { margin: 0; text-wrap: balance; }
+    .alternatives { margin: 24px 0 0; font-size: 1rem; }
+    .alternatives h4 { margin: 0 0 10px; font-size: 1.1rem; }
+    .alternatives dl { margin: 0; }
+    .alternatives dl > div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; border-top: 1px solid var(--line); padding: 12px 0; }
+    .alternatives dt { font-weight: 700; }
+    .alternatives dd { margin: 0; color: var(--slate); }
+    @media (max-width: 600px) {
+      .alternatives dl > div { grid-template-columns: 1fr; gap: 4px; }
+    }
     .step p, .intro p { text-wrap: pretty; }
     @media (forced-colors: active) {
       .track { outline: 1px solid CanvasText; }
@@ -90,7 +91,7 @@
     .decision { font-size: clamp(1.55rem, 4vw, 2rem); color: var(--lagoon); }
     .explore h2, .queue h2 { margin-bottom: 20px; }
     details { font-size: 1rem; }
-    details + details, .case-button, footer { border-top: 1px solid var(--line); }
+    details + details, #peer-details, .case-button { border-top: 1px solid var(--line); }
     summary, button { cursor: pointer; color: var(--lagoon); font-weight: 700; }
     summary { list-style: none; display: flex; gap: 1em; align-items: center; justify-content: space-between; padding: 13px 0; }
     summary::-webkit-details-marker { display: none; }
@@ -98,8 +99,6 @@
     details[open] > summary::after { content: "−"; content: "−" / ""; }
     details[open] > summary .show, details:not([open]) > summary .hide { display: none; }
     .body { padding-bottom: 20px; }
-    .body h4 { margin-top: 16px; }
-    ul { margin: 6px 0 14px; padding-left: 1.25rem; }
     table { width: 100%; border-collapse: collapse; font-size: .94rem; margin-top: 12px; }
     th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
     .excluded { background: var(--blush); color: var(--rosewood); }
@@ -108,42 +107,13 @@
     .hint { color: var(--slate); font-weight: 400; }
     .arrow { font-size: 1.4rem; }
     summary:hover, button:hover { color: var(--rosewood); text-decoration: underline; text-underline-offset: .2em; }
-    footer { align-items: baseline; padding-bottom: 36px; }
-    footer details { flex: 1; }
-    footer summary { width: fit-content; }
-    footer button { flex: none; }
     @media (max-width: 600px) {
       body { font-size: 1.06rem; }
-      .step { padding: 0; margin-top: 34px; }
-      .number { position: static; display: inline-block; margin-bottom: 10px; }
+      .step { margin-top: 28px; }
       .case-button { grid-template-columns: 1fr auto; gap: 4px; }
       .arrow { grid-area: 1 / 2 / 3; }
       table { table-layout: fixed; font-size: .875rem; }
       th, td { padding: 6px 2px; }
-      footer { display: block; }
-    }
-    @page { margin: .45in; }
-    @media print {
-      body.wrap { width: 100%; background: white; font-size: 11pt; line-height: 1.32; }
-      header a, .intro, .queue, footer, summary::after, .explore > details:not(.disclosure),
-      summary .hide, summary .show { display: none; }
-      header, article, .explore { padding: 6px 0; }
-      p, .comparison { max-width: none; }
-      tr, figure, .program, .comparison { break-inside: avoid; }
-      .step { margin-top: 14px; padding-left: 36px; }
-      #account, .step:first-of-type h3, .decision, h2, h3 { font-size: 14pt; margin-bottom: 5px; }
-      .body, details, table, .program p, .meta, .label, figcaption { font-size: 10pt; }
-      .body { padding-bottom: 4px; }
-      .body h4, .comparison, p + p, .program { margin-top: 6px; }
-      .program, summary { padding: 6px 0 0; }
-      summary { display: block; margin-bottom: 4px; }
-      summary::first-letter { text-transform: uppercase; }
-      figure { margin: 8px 0; }
-      blockquote { font-size: 12pt; margin-bottom: 2px; }
-      .explore { break-inside: avoid; border: none; }
-      .step:last-of-type, details { break-inside: avoid; }
-      th, td { padding-block: 5px; }
-      h2, h3, summary { break-after: avoid; }
     }
   </style>
 </head>
@@ -154,54 +124,39 @@
   </header>
   <main>
     <section class="intro">
-      <p class="label">Product education · Fictional prototype</p>
+      <p class="label">Product education prototype</p>
       <h1>When does a customer <span>actually need a nudge?</span></h1>
-      <p>I built this example to show how I’d decide what to teach in maintenance software. A gap in usage tells me where to look. What the customer is trying to do tells me whether a lesson would help.</p>
-      <p class="meta">All accounts and activity are fictional. No customer outcomes were measured.</p>
-      <button type="button" id="jump" aria-controls="case-list">Explore the other three cases ↓</button>
+      <p>Product usage data is a great starting point for spotting customer adoption gaps. Talking with customers and the teams who support them helps explain what’s getting in the way. I built this prototype around four fictional customers to show how a small product education team can decide where to focus its efforts.</p>
     </section>
-    <noscript>Enable JavaScript to explore the four fictional cases.</noscript>
+    <noscript>Enable JavaScript to explore the four cases.</noscript>
     <article id="case-detail" aria-labelledby="account"></article>
     <section class="explore">
       <h2>Behind the decision</h2>
       <div id="evidence"></div>
       <details id="peer-details" class="disclosure">
-        <summary>Evidence from comparable accounts</summary>
+        <summary>Account evidence and selection criteria</summary>
         <div class="body">
+          <p id="case-evidence"></p>
           <p id="peer-description"></p>
+          <p>For these examples, at least 60% of eight or more peers completed the task in 30 days. I also looked for related activity or a customer note. I’d validate the cutoff and tracking before using them with real accounts.</p>
           <table aria-describedby="peer-description">
             <thead><tr><th scope="col">Record</th><th scope="col">Months live</th><th scope="col">Eligible</th><th scope="col">Actions in 30 days</th></tr></thead>
             <tbody id="peer-table"></tbody>
           </table>
         </div>
       </details>
-      <details>
-        <summary>How cases enter the queue</summary>
-        <div class="body">
-          <p>I use fixed rules for the comparison. I match accounts by sector and feature, then check for at least 12 months of product use and access for the right role.</p>
-          <p>I’d flag an account with related activity or a relevant note if it skipped an action that at least 60% of eight or more eligible peers completed in 30 days.</p>
-          <p>The rules suggest a next step. A person needs to check the context and approve outreach. I’d fix blockers first, review sensitive cases individually, then consider in-app help for someone active in the last seven days or approved email for someone away longer.</p>
-        </div>
-      </details>
     </section>
-    <section class="queue">
-      <h2 id="queue-heading" tabindex="-1">What would change for another customer?</h2>
+    <section class="queue" aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Explore the other cases</h2>
       <div id="case-list"></div>
     </section>
   </main>
-  <footer>
-    <details>
-      <summary>Concept limitations</summary>
-      <p>This fictional exercise uses an illustrative threshold. Before using it with customers, I’d validate the comparison with a larger sample, check feature access and event definitions, and agree on who reviews outreach.</p>
-    </details>
-    <button type="button" id="print-button">Print case</button>
-  </footer>
   <script>
     "use strict";
     const groups = {
       "health-report": {label:"Healthcare · reporting", action:"saved a report", event:"saved report"},
       "manufacturing-import": {label:"Manufacturing · asset import", action:"completed an import", event:"completed import"},
-      "public-pm": {label:"Public sector · preventive maintenance scheduling", action:"created a preventive maintenance schedule", event:"created preventive maintenance schedule"},
+      "public-pm": {label:"Public sector · preventive maintenance scheduling", action:"created a preventive maintenance schedule", event:"new preventive maintenance schedule"},
       "highered-report": {label:"Higher education · reporting", action:"saved a report", event:"saved report"}
     };
     const peerRecords = [
@@ -246,84 +201,73 @@
       {
         id:"alder-valley-health-network",name:"Alder Valley Health Network",group:"health-report",segment:"Healthcare",months:28,feature:"Reporting",
         shortName:"Alder Valley",
-        program:"If several teams can find reporting but struggle to save a reusable report, I’d test a short exercise with one team first. Can they repeat the task next month without help?",
+        context:"Customers can save a report and run it again each month instead of pulling the same figures together by hand.",
         metric:"reports saved",
         question:"What was Alder trying to do?",
-        interpretation:"Alder has already explored reporting. Before offering a tour, I’d find out whether the team can get the figures it needs each month.",
-        recommendation:"Alder has no assigned advisor. I’d ask a customer-facing reviewer to confirm that reporting fits the task, check who should receive the invitation and approve the wording before reaching out.",
-        opener:"“What do you need to show each month? How do you pull it together today?”",
-        followUp:"If reporting fits, I’d show the lead how to build a report they can save for the next review. If a required figure is missing, I’d bring that gap to Product before offering training.",
-        backupLabel:"the backup if a reviewer isn’t available soon",
-        caution:"A message view doesn’t count. A first save shows use, but it can’t tell us whether the conversation caused it.",
-        headline:"Reporting may answer a need raised in a customer call.",
-        recipient:"Facilities reporting lead, once a reviewer confirms the right person",
+        interpretation:"A reminder to open reporting would miss the point. I’d want to know what the team hopes another tool could do better.",
+        recommendation:"Not every customer has an assigned CSM. Alder doesn’t, so I’d ask a customer-facing colleague to review the outreach and lead the conversation.",
+        review:"They’d first confirm that reporting fits the task, verify the recipient and approve the wording.",
+        opener:"“Could you walk me through how you put together last month’s report and what you’d like to change?”",
+        followUp:"If a saved report would eliminate a manual step, I’d show the reporting lead how to build one. If a figure is missing, I’d take that to Product. If exports already do the job, I’d leave it alone.",
+        caution:"I’d track the other channels separately. A message view doesn’t count as adoption.",
+        headline:"Weighing reporting options",
         actions:0,workflowActions:7,workflowLabel:"report-area views or exports",lastActiveDays:2,entitled:true,roleAccess:true,
         noteKind:"competitive",noteAgeDays:4,hasAssignedCS:false,
         note:"We are comparing other options for our monthly reporting work.",
         noteSource:"Example Customer Success call note · 4 days old",
-        touchCheck:"the reviewer spoke with Alder’s reporting lead",
-        actionLabel:"Alder’s first saved report within 30 days after that conversation",
-        preview:"You mentioned reviewing options for your monthly reporting work. We may have a reporting workflow worth looking at together. Would a short walkthrough using your reporting task be useful?"
+        actionLabel:"When the reviewer logs the conversation with Alder’s reporting lead, the system would automatically check for a first saved report within 30 days of the call.",
+        preview:"Do you have a few minutes this week to talk about your monthly report? I’d love to see if we can save you a step."
       },
       {
         id:"morrow-ridge-components",name:"Morrow Ridge Components",group:"manufacturing-import",segment:"Manufacturing",months:31,feature:"Asset import",
         shortName:"Morrow Ridge",
-        program:"If several admins still misread the same field after the fix, I’d test a worked example alongside that field and track successful imports.",
+        context:"Customers can import a list of equipment instead of adding assets one at a time.",
         metric:"completed imports",
         question:"Where did the import stop?",
-        interpretation:"Before writing a guide, I’d find out whether the import rejected valid data or the instructions left the mapping unclear.",
-        recommendation:"I’d ask Product to reproduce the error and Technical Writing to check the field instructions. I’d have the admin retry the import before recommending it to the team.",
-        backupLabel:"the backup if the fix takes time",
-        caution:"Closing the ticket alone wouldn’t show that the import worked.",
-        headline:"An asset import blocker is preventing use.",
-        recipient:"Product owner and technical writer; affected asset admin for validation",
+        interpretation:"A reminder to try again could send the team right back to the same error.",
+        recommendation:"I’d ask Product to check whether the import rejected valid data and Technical Writing to check the field instructions. Then I’d have the admin try the fix.",
+        caution:"A closed ticket alone wouldn’t count.",
+        headline:"An import keeps failing",
         actions:0,workflowActions:4,workflowLabel:"import attempts",lastActiveDays:3,entitled:true,roleAccess:true,
         noteKind:"blocker",noteAgeDays:6,
         note:"Our import keeps stopping at field validation, so the team entered assets by hand.",
         noteSource:"Example support note · 6 days old",
-        touchCheck:"the affected admin tried the corrected import flow",
-        actionLabel:"a successful import after the fix",
-        preview:"Review the failed import path and field validation copy with Product. Clarify the mapping instructions with Technical Writing. Test the fix with the affected admin before promoting the feature."
+        actionLabel:"I’d track successful imports by the affected admin after the fix.",
+        preview:"Can we reproduce the validation error using the admin’s field mapping? Let’s check whether the error message tells them what to change."
       },
       {
         id:"westhaven-county-facilities",name:"Westhaven County Facilities",group:"public-pm",segment:"Public sector",months:24,feature:"Preventive maintenance scheduling",
         shortName:"Westhaven",
-        program:"I’d randomly offer the guide to half the eligible planners. After 30 days, I’d compare the share in each group who created their first schedule.",
+        context:"A planner can set a monthly inspection to repeat instead of scheduling it from scratch each time.",
         metric:"preventive maintenance schedules created",
         question:"Where could an example help?",
-        interpretation:"The scheduling page is a good place to test a short example while a planner is setting up recurring work.",
-        recommendation:"I’d show an eligible planner how to turn a monthly task into a recurring schedule. I’d get the placement approved, limit repeats and stop showing the guide once the planner creates a schedule.",
-        backupLabel:"the backup if targeting isn’t possible",
-        caution:"A guide view alone wouldn’t count.",
-        headline:"Preventive maintenance scheduling may help an active user.",
-        recipient:"Maintenance planner with scheduling access",
+        interpretation:"A one-time repair doesn’t need a recurring schedule. I’d offer the guide only to planners handling repeat work.",
+        recommendation:"I’d show how to set an inspection to repeat. Before launch, I’d confirm role access, get the placement approved and limit how often the guide appears. I’d turn it off after the first schedule.",
+        caution:"Seeing the guide alone wouldn’t count.",
+        headline:"Repeated visits to scheduling",
         actions:0,workflowActions:9,workflowLabel:"scheduling page visits",lastActiveDays:1,entitled:true,roleAccess:true,
         noteKind:"none",noteAgeDays:null,
         note:"No recent Customer Success or support concern in this example.",
         noteSource:"Sample record · relevant workflow active",
-        touchCheck:"the guide appeared to an eligible maintenance planner",
-        actionLabel:"a first preventive maintenance schedule created within 30 days",
-        preview:"Doing repeat maintenance work? See a short example of setting up a schedule for work you already plan each month."
+        actionLabel:"I’d track whether the planner creates a first preventive maintenance schedule within 30 days of seeing the guide.",
+        preview:"Planning the same task every month? See how to schedule it once and set it to repeat."
       },
       {
         id:"cedarfield-university",name:"Cedarfield University",group:"highered-report",segment:"Higher education",months:20,feature:"Reporting",
         shortName:"Cedarfield",
-        program:"If other teams also assemble monthly figures by hand, I’d pilot a live session where each admin saves a report and checks it against their usual figures.",
+        context:"For a monthly facilities review, the team can rerun a saved report to get fresh figures without rebuilding it.",
         metric:"reports saved",
         question:"How does the team prepare its figures?",
-        interpretation:"An in-app tip could sit unseen while the team prepares its monthly figures.",
-        recommendation:"I’d confirm the reporting admin, email owner and contact preferences. If reporting fits, I’d offer to show the admin how to save the figures they need for the next review in a report.",
-        backupLabel:"the backup if email isn’t approved",
+        interpretation:"An in-app tip won’t reach the team in time if they only log in after the review.",
+        recommendation:"If saving a report would cut out a manual step, I’d offer the reporting admin an example. I’d first confirm the sender, recipient, email approval and contact preferences. If exports work well, I’d leave them alone.",
         caution:"Email delivery alone wouldn’t count.",
-        headline:"Reporting may save a monthly manual step.",
-        recipient:"Facilities reporting admin, after confirming the right contact",
+        headline:"Monthly exports by hand",
         actions:0,workflowActions:2,workflowLabel:"report-area views",lastActiveDays:26,entitled:true,roleAccess:true,
         noteKind:"workflow",noteAgeDays:9,
         note:"The team still exports figures by hand before its monthly facilities review.",
         noteSource:"Example Customer Success call note · 9 days old",
-        touchCheck:"the email reached the confirmed reporting admin",
-        actionLabel:"a first report saved within 30 days",
-        preview:"You mentioned preparing facilities figures by hand for the monthly review. There may be a reporting workflow that helps with this. Would you like a short example?"
+        actionLabel:"I’d track whether Cedarfield saves its first report within 30 days of the email reaching the reporting admin.",
+        preview:"You mentioned pulling figures by hand each month. Would it help to see how to save a report for your next review?"
       }
     ];
     const caseList = document.getElementById("case-list");
@@ -342,59 +286,51 @@
       if (!account.entitled || !account.roleAccess || account.months < 12 || account.actions > 0 || peers.comparable.length < 8 || peers.share < .6 || (account.workflowActions === 0 && account.noteKind === "none")) {
         return {
           short:"Validate signal", title:"Review the signal before outreach", owner:"Product Enablement",
-          why:"The account or peer group does not clear the screening rule.",
-          tradeoff:"Review takes time, but avoids an irrelevant nudge.",
-          backupWhen:"The data cannot be verified yet.", backup:"Pause outreach and ask Product to check access and event tracking.", backupOwner:"Product",
-          backupTradeoff:"The opportunity stays open until the signal is trustworthy.",
-          checks:["Check account access","Review product event data"], type:"Internal review", blocker:true
+          type:"internal review",
+          alternatives:[
+            ["Pause outreach", "Ask Product to verify access and event tracking first."]
+          ]
         };
       }
       if (account.noteKind === "blocker") {
         return {
-          short:"Fix blocker", title:"Route the import blocker to Product and Technical Writing", owner:"Product + Technical Writing",
-          why:"The account has tried importing assets and hit a validation error. A guide cannot fix a broken step.",
-          tradeoff:"A fix may take time; the team should validate it before promoting the feature.",
-          backupWhen:"The fix cannot be delivered soon.", backup:"Ask Support to offer a tested workaround to the affected admin.", backupOwner:"Support, after Product validates the workaround",
-          backupTradeoff:"The customer can keep working, but the workaround adds effort and may become stale.",
-          checks:["Confirm the failing step","Check current help content","Validate the fix with the account"],
-          type:"Internal handoff draft", blocker:true
+          short:"Fix blocker", title:"Fix the import first", owner:"Product + Technical Writing",
+          type:"internal handoff",
+          alternatives:[
+            ["Workaround", "If the fix will take time, Support could share a workaround once Product has tested it."],
+            ["In-app help", "If the import works but admins keep misreading a field, I’d put an example next to it."]
+          ]
         };
       }
       if (account.noteKind === "competitive") {
         const needsAssignment = !account.hasAssignedCS;
         return {
-          short:"Human outreach", title:needsAssignment ? "Assign a reviewer before reaching out" : "Give the Customer Success advisor a conversation starter",
-          owner:needsAssignment ? "Customer-facing team · reviewer needed" : "Assigned Customer Success advisor",
-          why:needsAssignment ? "A call note mentions a competing option, and no Customer Success advisor owns the account." : "A call note mentions a competing option that deserves a personal response.",
-          tradeoff:"A conversation can address the customer's specific need, but it takes staff time.",
-          backupWhen:"No reviewer is available soon, the reporting feature fits, and an eligible active user can be targeted.",
-          backup:"Offer a neutral in-app " + account.feature.toLowerCase() + " example without mentioning the competitive note.", backupOwner:"Product Enablement + Product",
-          backupTradeoff:"This can reach a user without an assigned advisor, but may miss the decision-maker and does not resolve the competitive concern.",
-          checks:["Confirm feature meets the need","Assign or confirm a reviewer","Confirm the customer recipient","Approve wording before sending"],
-          type:"Personal message draft", blocker:false
+          short:"Human outreach", title:"Start with Customer Success",
+          owner:needsAssignment ? "Customer-facing reviewer" : "Assigned CSM",
+          type:"invitation for review",
+          alternatives:[
+            ["In-app nudge", "If a reviewer can’t step in soon and reporting fits, I’d show an eligible active user a neutral example of saving a report, without mentioning the call."],
+            ["Email", "If the user goes more than a week without logging in, I’d consider email instead. I’d still need reviewer approval and a check of contact preferences."]
+          ]
         };
       }
       if (account.lastActiveDays <= 7 && account.workflowActions > 0) {
         return {
-          short:"In-app", title:"Offer an in-app example for " + account.feature.toLowerCase(), owner:"Product Enablement + Product",
-          why:"A relevant user is active near " + account.feature.toLowerCase() + ", so a short guide could appear during that task.",
-          tradeoff:"A guide can interrupt the task; target the right role and limit repeats.",
-          backupWhen:"The team cannot target the right user or place the guide safely.",
-          backup:"Link a short " + account.feature.toLowerCase() + " example from existing help in the next approved customer message.", backupOwner:"Customer-facing team + Product Enablement",
-          backupTradeoff:"It takes less setup, but loses the in-the-moment context and may be missed.",
-          checks:["Confirm role, access, and segment policy","Confirm feature event","Approve guide placement","Set frequency limit"],
-          type:"In-app guide draft", blocker:false
+          short:"In-app", title:"Offer help on the scheduling page", owner:"Product Enablement + Product",
+          type:"in-app guide",
+          alternatives:[
+            ["Email", "If the planner hasn’t logged in for over a week, I’d offer the example in the next approved email after checking contact preferences."],
+            ["Customer Success", "If a planner keeps trying without success, I’d ask a colleague to walk through the task with them before showing another tip."]
+          ]
         };
       }
       return {
-        short:"Email", title:"Share a " + account.feature.toLowerCase() + " example through approved email", owner:"Product Enablement · confirm email owner",
-        why:"The relevant user has been away from the product, so an in-app guide is unlikely to be seen.",
-        tradeoff:"Email can be missed and requires a confirmed contact, owner, and contact preferences.",
-        backupWhen:"No approved email path or recipient can be confirmed.",
-        backup:"Queue the example for the next planned customer conversation or approved message.", backupOwner:"Customer-facing team · assignment needed",
-        backupTradeoff:"It is slower, but avoids an unwanted message. If the user returns first, reconsider an in-app guide.",
-        checks:["Confirm feature fit and recipient","Confirm an approved email path","Check contact preferences","Coordinate with any account contact"],
-        type:"Email draft", blocker:false
+        short:"Email", title:"Offer a shortcut by email", owner:"Product Enablement",
+        type:"email draft",
+        alternatives:[
+          ["In-app nudge", "If the admin returns to reporting before we email, I’d offer the example there and skip the email."],
+          ["Customer Success", "If we can’t confirm email permissions or the right recipient, I’d save the question for the next planned conversation."]
+        ]
       };
     }
     function node(tag, className, value) {
@@ -424,11 +360,6 @@
       labelControl(add(panel, "summary"), topic);
       return add(panel, "div", "body");
     }
-    document.getElementById("jump").addEventListener("click", function() {
-      const heading = document.getElementById("queue-heading");
-      heading.focus({preventScroll:true});
-      heading.scrollIntoView({block:"start", behavior:"instant"});
-    });
     function renderQueue(selectedId) {
       caseList.replaceChildren();
       cases.forEach(function(account) {
@@ -442,95 +373,88 @@
       });
     }
     function renderPeers(account, stats) {
-      peerDescription.textContent = groups[account.group].label + ". Eligible accounts have been live for at least 12 months. Both the account and the relevant user need feature access. Each action counts one " + groups[account.group].event + " in the last 30 days.";
+      peerDescription.textContent = groups[account.group].label + ". I compared accounts in the same sector with at least 12 months on the platform and feature access for the right role. Each action represents one " + groups[account.group].event + ".";
       peerTable.replaceChildren();
       stats.records.forEach(function(peer) {
         const row = add(peerTable, "tr", eligible(peer) ? "" : "excluded");
         add(row, "td", "", peer.id);
         add(row, "td", "", String(peer.months));
         let status = "Yes";
-        if (!peer.entitled) status = "No · no access";
-        else if (!peer.roleAccess) status = "No · role";
-        else if (peer.months < 12) status = "No · tenure";
+        if (!peer.entitled) status = "No · account access";
+        else if (!peer.roleAccess) status = "No · user access";
+        else if (peer.months < 12) status = "No · under 12 months";
         add(row, "td", "", status);
         add(row, "td", "", String(peer.actions));
       });
     }
-    function step(number, title) {
+    function step(title, className = "") {
       const section = add(detail, "section", "step");
-      add(section, "span", "number", "0" + number).setAttribute("aria-hidden", "true");
-      add(section, "h3", number === 3 ? "decision" : "", title);
+      add(section, "h3", className, title);
       return section;
     }
     function renderDetail(account, stats, result) {
       detail.replaceChildren();
-      add(detail, "p", "label", "From the fictional triage queue");
       const heading = add(detail, "h2", "", account.name);
       heading.id = "account";
       heading.tabIndex = -1;
-      add(detail, "p", "meta", account.segment + " · " + account.months + " months live");
+      add(detail, "p", "meta", account.segment + " · Customer for " + account.months + " months");
 
-      const signal = step(1, account.actions + " " + account.metric + " in 30 days");
-      add(signal, "p", "", "I compared " + account.shortName + " with established accounts in the same sector whose users also had access to " + account.feature.toLowerCase() + ".");
+      add(detail, "p", "context", "Imagine you’re on the product education team for a maintenance management platform. " + account.context);
+
+      const signal = step(account.actions + " " + account.metric + " in 30 days");
       const comparison = add(signal, "div", "comparison");
       const peers = add(comparison, "p");
       add(peers, "strong", "", stats.used.length + " of " + stats.comparable.length);
-      peers.append(" comparable accounts " + groups[account.group].action + " in the same 30 days.");
+      peers.append(" comparable accounts " + groups[account.group].action + " in the same period.");
       const track = add(comparison, "div", "track");
       track.setAttribute("aria-hidden", "true");
       add(track, "span").style.width = (100 * stats.share) + "%";
-      add(comparison, "div", "remainder", (stats.comparable.length - stats.used.length) + " did not");
 
-      const context = step(2, account.question);
+      const context = step(account.question);
       const activity = add(context, "p");
       activity.append(account.shortName + " had ");
       add(activity, "strong", "", account.workflowActions + " " + account.workflowLabel);
-      activity.append(" in that period. The relevant user was last active " + (account.lastActiveDays === 1 ? "yesterday." : account.lastActiveDays + " days ago."));
-      if (account.noteKind === "none") {
-        add(context, "p", "", account.note);
-      } else {
+      const recency = "The user was last active " + (account.lastActiveDays === 1 ? "yesterday." : account.lastActiveDays + " days ago.");
+      const timingMatters = account.noteKind === "none" || account.noteKind === "workflow";
+      activity.append("." + (timingMatters ? " " + recency : ""));
+      if (account.noteKind !== "none") {
         const quote = add(context, "figure");
         add(quote, "blockquote", "", "“" + account.note + "”");
         add(quote, "figcaption", "", account.noteSource);
       }
       add(context, "p", "", account.interpretation);
 
-      const decision = step(3, result.title);
+      const decision = step(result.title, "decision");
       add(decision, "p", "", account.recommendation);
       if (account.opener) {
+        add(decision, "p", "", account.review);
         const conversation = add(decision, "figure", "question");
-        add(conversation, "figcaption", "", "How the reviewer could open the conversation");
+        add(conversation, "figcaption", "", "A question for Alder’s reporting lead");
         add(conversation, "blockquote", "", account.opener);
         add(decision, "p", "", account.followUp);
       }
-      const backup = disclosure(decision, account.backupLabel);
-      add(backup, "h4", "", "When to consider it");
-      add(backup, "p", "", result.backupWhen);
-      add(backup, "h4", "", "Backup option");
-      add(backup, "p", "", result.backup);
-      add(backup, "p", "meta", "Backup owner · " + result.backupOwner);
-      add(backup, "p", "", result.backupTradeoff);
+      const alternatives = add(decision, "div", "alternatives");
+      add(alternatives, "h4", "", "When I’d take a different approach");
+      const list = add(alternatives, "dl");
+      for (const [option, reason] of result.alternatives) {
+        const row = add(list, "div");
+        add(row, "dt", "", option);
+        const activeUser = account.noteKind === "competitive" && option === "In-app nudge";
+        add(row, "dd", "", activeUser ? recency + " " + reason : reason);
+      }
 
-      const measure = step(4, "How I’d measure it");
-      const outcome = add(measure, "p");
-      outcome.append("I’d check that " + account.touchCheck + ". Then I’d look for ");
-      add(outcome, "strong", "", account.actionLabel + ".");
+      const measure = step("How I’d measure it");
+      add(measure, "p", "", account.actionLabel);
       add(measure, "p", "meta", account.caution);
-      const program = add(measure, "div", "program");
-      add(program, "h4", "", "When would I teach this more broadly?");
-      add(program, "p", "", account.program);
 
       const evidence = document.getElementById("evidence");
       evidence.replaceChildren();
-      const choices = disclosure(evidence, "checks and " + result.type.toLowerCase());
-      add(choices, "p", "", result.short + " · " + result.owner);
-      add(choices, "p", "", result.tradeoff);
-      const checks = add(choices, "ul");
-      result.checks.forEach(function(check) { add(checks, "li", "", check); });
-      add(choices, "h4", "", "Intended recipient");
-      add(choices, "p", "", account.recipient);
-      add(choices, "h4", "", result.type + " for review");
-      add(choices, "p", "", account.preview);
+      const choices = disclosure(evidence, "the " + result.type);
+      add(choices, "p", "", "“" + account.preview + "”");
+      add(choices, "p", "meta", result.short + " · " + result.owner);
+      document.getElementById("case-evidence").textContent = account.noteKind !== "blocker"
+        ? (account.noteKind === "none" ? account.note + " " : "") + "The seven-day activity window is illustrative. I’d adjust it to how often customers normally do the task."
+        : recency;
       peerDetails.open = false;
       renderPeers(account, stats);
     }
@@ -541,20 +465,11 @@
       renderQueue(account.id);
       renderDetail(account, stats, routeFor(account, stats));
     }
-    document.getElementById("print-button").addEventListener("click", function() { window.print(); });
     window.addEventListener("hashchange", function() {
       render();
       const heading = document.getElementById("account");
       heading.focus({preventScroll:true});
       heading.scrollIntoView({block:"start", behavior:"instant"});
-    });
-    let printStates = [];
-    window.addEventListener("beforeprint", function() {
-      printStates = Array.from(document.querySelectorAll("details.disclosure"), function(panel) { return panel.open; });
-      document.querySelectorAll("details.disclosure").forEach(function(panel) { panel.open = true; });
-    });
-    window.addEventListener("afterprint", function() {
-      document.querySelectorAll("details.disclosure").forEach(function(panel, index) { panel.open = printStates[index]; });
     });
     render();
   </script>
