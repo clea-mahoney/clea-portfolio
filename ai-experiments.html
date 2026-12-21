@@ -89,7 +89,7 @@
     figure { margin: 22px 0; }
     blockquote { margin: 0 0 8px; font-size: 1.28rem; line-height: 1.4; font-weight: 500; }
     .decision { font-size: clamp(1.55rem, 4vw, 2rem); color: var(--lagoon); }
-    .explore h2, .queue h2 { margin-bottom: 20px; }
+    .explore h2 { margin-bottom: 20px; }
     details { font-size: 1rem; }
     details + details, #peer-details, .case-button { border-top: 1px solid var(--line); }
     summary, button { cursor: pointer; color: var(--lagoon); font-weight: 700; }
@@ -103,7 +103,11 @@
     th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
     .excluded { background: var(--blush); color: var(--rosewood); }
     button { background: none; padding: 0; border: 0; min-height: 44px; text-align: left; }
-    .case-button { width: 100%; display: grid; grid-template-columns: 36% 1fr auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
+    .case-button { width: 100%; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr) auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
+    .case-button[aria-current="true"] { color: var(--ink); }
+    .route { color: var(--lagoon); font-weight: 700; }
+    .method { margin-top: 22px; }
+    .queue .meta { margin-top: 14px; }
     .hint { color: var(--slate); font-weight: 400; }
     .arrow { font-size: 1.4rem; }
     summary:hover, button:hover { color: var(--rosewood); text-decoration: underline; text-underline-offset: .2em; }
@@ -111,6 +115,7 @@
       body { font-size: 1.06rem; }
       .step { margin-top: 28px; }
       .case-button { grid-template-columns: 1fr auto; gap: 4px; }
+      .case-button .hint, .case-button .route { grid-column: 1; }
       .arrow { grid-area: 1 / 2 / 3; }
       table { table-layout: fixed; font-size: .875rem; }
       th, td { padding: 6px 2px; }
@@ -125,29 +130,33 @@
   <main>
     <section class="intro">
       <h1>When does a customer <span>actually need a nudge?</span></h1>
-      <p>Product usage data is a great starting point for spotting customer adoption gaps. Talking with customers and the teams who support them helps explain what’s getting in the way. I built this prototype around four fictional customers to show how a small product education team can decide where to focus its efforts.</p>
+      <p>Imagine a fictional maintenance management platform for teams that run facilities and equipment. They bought it to keep assets, inspections, and reporting in one place. By year two or three, their needs may have changed, even though product analytics flagged three features tied to renewal: saved reports, asset import, and preventive maintenance scheduling. Zero use does not tell me whether a feature is unknown, broken, hard to reach at the right moment, or no longer important. Fix what is broken, teach what is repeatable, and spend human time finding out whether the need has changed.</p>
+      <details class="disclosure method">
+        <summary>How I chose these examples</summary>
+        <div class="body">
+          <p>Each account has zero use of a feature at least 60% of eight or more comparable accounts used in 30 days. Comparable means same sector, live at least 12 months, with feature access for the right role. These are existing features, not a launch. I check related activity, customer notes, and what else the account is already hearing from us before choosing human outreach, a product fix, an in-app guide, or email. I would validate the cutoff and tracking before using this with real accounts.</p>
+        </div>
+      </details>
     </section>
+    <nav class="queue" aria-label="Cases">
+      <div id="case-list"></div>
+      <p class="meta">In a live program, I would pull every account matching each pattern. These four are the worked examples.</p>
+    </nav>
     <noscript>Enable JavaScript to explore the four cases.</noscript>
     <article id="case-detail" aria-labelledby="account"></article>
     <section class="explore">
-      <h2>Behind the decision</h2>
       <div id="evidence"></div>
       <details id="peer-details" class="disclosure">
         <summary>Account evidence and selection criteria</summary>
         <div class="body">
           <p id="case-evidence"></p>
           <p id="peer-description"></p>
-          <p>For these examples, at least 60% of eight or more peers completed the task in 30 days. I also looked for related activity or a customer note. I’d validate the cutoff and tracking before using them with real accounts.</p>
           <table aria-describedby="peer-description">
             <thead><tr><th scope="col">Record</th><th scope="col">Months live</th><th scope="col">Eligible</th><th scope="col">Actions in 30 days</th></tr></thead>
             <tbody id="peer-table"></tbody>
           </table>
         </div>
       </details>
-    </section>
-    <section class="queue" aria-labelledby="queue-heading">
-      <h2 id="queue-heading">Explore the other cases</h2>
-      <div id="case-list"></div>
     </section>
   </main>
   <script>
@@ -209,7 +218,7 @@
         opener:"“Could you walk me through how you put together last month’s report and what you’d like to change?”",
         followUp:"If a saved report would eliminate a manual step, I’d show the reporting lead how to build one. If a figure is missing, I’d take that to Product. If exports already do the job, I’d leave it alone.",
         caution:"I’d track the other channels separately. A message view doesn’t count as adoption.",
-        headline:"Weighing reporting options",
+        headline:"Comparing other reporting tools",
         actions:0,workflowActions:7,workflowLabel:"report-area views or exports",lastActiveDays:2,entitled:true,roleAccess:true,
         noteKind:"competitive",noteAgeDays:4,hasAssignedCS:false,
         note:"We are comparing other options for our monthly reporting work.",
@@ -223,7 +232,7 @@
         context:"Customers can import a list of equipment instead of adding assets one at a time.",
         metric:"completed imports",
         question:"Where did the import stop?",
-        interpretation:"A reminder to try again could send the team right back to the same error.",
+        interpretation:"Support keeps seeing the same stop at field validation, and teams work around it by entering assets by hand. A reminder to try again could send the team right back to the same error.",
         recommendation:"I’d ask Product to check whether the import rejected valid data and Technical Writing to check the field instructions. Then I’d have the admin try the fix.",
         caution:"A closed ticket alone wouldn’t count.",
         headline:"An import keeps failing",
@@ -241,7 +250,7 @@
         metric:"preventive maintenance schedules created",
         question:"Where could an example help?",
         interpretation:"A one-time repair doesn’t need a recurring schedule. I’d offer the guide only to planners handling repeat work.",
-        recommendation:"I’d show how to set an inspection to repeat. Before launch, I’d confirm role access, get the placement approved and limit how often the guide appears. I’d turn it off after the first schedule.",
+        recommendation:"I’d show how to set an inspection to repeat, on the scheduling page next to the repeat option, not as a dashboard pop-up. Before launch, I’d confirm role access, get the placement approved and limit how often the guide appears. I’d turn it off after the first schedule.",
         caution:"Seeing the guide alone wouldn’t count.",
         headline:"Repeated visits to scheduling",
         actions:0,workflowActions:9,workflowLabel:"scheduling page visits",lastActiveDays:1,entitled:true,roleAccess:true,
@@ -258,7 +267,7 @@
         metric:"reports saved",
         question:"How does the team prepare its figures?",
         interpretation:"An in-app tip won’t reach the team in time if they only log in after the review.",
-        recommendation:"If saving a report would cut out a manual step, I’d offer the reporting admin an example. I’d first confirm the sender, recipient, email approval and contact preferences. If exports work well, I’d leave them alone.",
+        recommendation:"If saving a report would cut out a manual step, I’d offer the reporting admin an example by email, timed before the next monthly facilities review. I’d first confirm the sender, recipient, email approval and contact preferences. If exports work well, I’d leave them alone.",
         caution:"Email delivery alone wouldn’t count.",
         headline:"Monthly exports by hand",
         actions:0,workflowActions:2,workflowLabel:"report-area views",lastActiveDays:26,entitled:true,roleAccess:true,
@@ -297,7 +306,7 @@
           type:"internal handoff",
           alternatives:[
             ["Workaround", "If the fix will take time, Support could share a workaround once Product has tested it."],
-            ["In-app help", "If the import works but admins keep misreading a field, I’d put an example next to it."]
+            ["In-app help", "If the import works but admins keep misreading a field, I’d put an example next to the field that keeps failing, not during an import already in progress."]
           ]
         };
       }
@@ -308,7 +317,7 @@
           owner:needsAssignment ? "Customer-facing reviewer" : "Assigned CSM",
           type:"invitation for review",
           alternatives:[
-            ["In-app nudge", "If a reviewer can’t step in soon and reporting fits, I’d show an eligible active user a neutral example of saving a report, without mentioning the call."],
+            ["In-app nudge", "If a reviewer can’t step in soon and reporting fits, I’d show an eligible active user a neutral example of saving a report in the reporting area, without mentioning the call and not as a pop-up over their report data."],
             ["Email", "If the user goes more than a week without logging in, I’d consider email instead. I’d still need reviewer approval and a check of contact preferences."]
           ]
         };
@@ -362,17 +371,18 @@
     function renderQueue(selectedId) {
       caseList.replaceChildren();
       cases.forEach(function(account) {
-        if (account.id === selectedId) return;
         const button = add(caseList, "button", "case-button");
         button.type = "button";
+        if (account.id === selectedId) button.setAttribute("aria-current", "true");
         add(button, "span", "", account.name);
         add(button, "span", "hint", account.headline);
+        add(button, "span", "route", routeFor(account, comparison(account)).title);
         add(button, "span", "arrow", "→").setAttribute("aria-hidden", "true");
         button.addEventListener("click", function() { window.location.hash = account.id; });
       });
     }
     function renderPeers(account, stats) {
-      peerDescription.textContent = groups[account.group].label + ". I compared accounts in the same sector with at least 12 months on the platform and feature access for the right role. Each action represents one " + groups[account.group].event + ".";
+      peerDescription.textContent = groups[account.group].label + ". Each action represents one " + groups[account.group].event + ".";
       peerTable.replaceChildren();
       stats.records.forEach(function(peer) {
         const row = add(peerTable, "tr", eligible(peer) ? "" : "excluded");
@@ -398,7 +408,7 @@
       heading.tabIndex = -1;
       add(detail, "p", "meta", account.segment + " · Customer for " + account.months + " months");
 
-      add(detail, "p", "context", "Imagine you’re on the product education team for a maintenance management platform. " + account.context);
+      add(detail, "p", "context", account.context);
 
       const signal = step(account.actions + " " + account.metric + " in 30 days");
       const comparison = add(signal, "div", "comparison");
