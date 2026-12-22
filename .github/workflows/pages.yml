@@ -26,10 +26,11 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Prepare public files
         run: |
-          mkdir _site
-          cp index.html resume.html work-samples.html consulting.html speaking.html ai-experiments.html flowstack-workshop.html styles.css _site/
-          cp -R assets _site/
-          cp -R call-evidence flowstack-preview _site/
+          mkdir _site _site/assets _site/call-evidence
+          cp index.html resume.html work-samples.html consulting.html speaking.html ai-experiments.html feature-adoption-prototype.html flowstack-workshop.html styles.css _site/
+          cp assets/clea-mahoney-headshot-no-banner.png assets/flowstack-cheat-sheet.pdf assets/flowstack-build-with-ai.txt _site/assets/
+          cp call-evidence/index.html call-evidence/styles.css call-evidence/app.js call-evidence/week-engine.js call-evidence/sample-calls.txt call-evidence/workflow-rules.txt _site/call-evidence/
+          cp -R flowstack-preview _site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
