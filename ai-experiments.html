@@ -103,7 +103,7 @@
     th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
     .excluded { background: var(--blush); color: var(--rosewood); }
     button { background: none; padding: 0; border: 0; min-height: 44px; text-align: left; }
-    .case-button { width: 100%; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr) auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
+    .case-button { width: 100%; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1fr) minmax(0,1.15fr) auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
     .case-button[aria-current="true"] { color: var(--ink); }
     .route { color: var(--lagoon); font-weight: 700; }
     .method { margin-top: 22px; }
@@ -257,7 +257,7 @@
         noteKind:"none",noteAgeDays:null,
         note:"No recent Customer Success or support concern in this example.",
         noteSource:"Sample record · relevant workflow active",
-        actionLabel:"I’d track whether the planner creates a first preventive maintenance schedule within 30 days of seeing the guide.",
+        actionLabel:"Across matching accounts, I’d track how many eligible planners saw the guide, then whether they created a first preventive maintenance schedule within 30 days.",
         preview:"Planning the same task every month? See how to schedule it once and set it to repeat."
       },
       {
@@ -274,7 +274,7 @@
         noteKind:"workflow",noteAgeDays:9,
         note:"The team still exports figures by hand before its monthly facilities review.",
         noteSource:"Example Customer Success call note · 9 days old",
-        actionLabel:"I’d track whether Cedarfield saves its first report within 30 days of the email reaching the reporting admin.",
+        actionLabel:"Across matching accounts, I’d track how many eligible reporting admins the email reached, then whether they saved a first report within 30 days.",
         preview:"You mentioned pulling figures by hand each month. Would it help to see how to save a report for your next review?"
       }
     ];
@@ -374,9 +374,9 @@
         const button = add(caseList, "button", "case-button");
         button.type = "button";
         if (account.id === selectedId) button.setAttribute("aria-current", "true");
-        add(button, "span", "", account.name);
-        add(button, "span", "hint", account.headline);
         add(button, "span", "route", routeFor(account, comparison(account)).title);
+        add(button, "span", "hint", account.headline);
+        add(button, "span", "", account.name);
         add(button, "span", "arrow", "→").setAttribute("aria-hidden", "true");
         button.addEventListener("click", function() { window.location.hash = account.id; });
       });
