@@ -404,7 +404,8 @@
       heading.tabIndex = -1;
       add(detail, "p", "meta", account.segment + " · Customer for " + account.months + " months");
 
-      add(detail, "p", "context", account.context);
+      const goal = step("What " + account.shortName + " was trying to do");
+      add(goal, "p", "context", account.context);
 
       const signal = step(account.actions + " " + account.metric + " in 30 days");
       const comparison = add(signal, "div", "comparison");
