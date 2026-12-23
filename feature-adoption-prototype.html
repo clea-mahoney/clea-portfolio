@@ -104,6 +104,7 @@
     .route { color: var(--lagoon); font-weight: 700; }
     .method { margin-top: 22px; }
     .queue { padding-top: 12px; }
+    .case-head { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr) auto; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--slate); font-size: .9rem; }
     .case-button:first-child { border-top: 0; }
     .queue .meta { margin-top: 14px; }
     .hint { color: var(--slate); font-weight: 400; }
@@ -112,6 +113,7 @@
     @media (max-width: 600px) {
       body { font-size: 1.06rem; }
       .step { margin-top: 28px; }
+      .case-head { display: none; }
       .case-button { grid-template-columns: 1fr auto; gap: 4px; }
       .case-button .hint, .case-button .route { grid-column: 1; }
       .arrow { grid-area: 1 / 2 / 4; }
@@ -137,6 +139,7 @@
       </details>
     </section>
     <nav class="queue" aria-label="Cases">
+      <div class="case-head" aria-hidden="true"><span>Customer</span><span>Pattern</span><span>First step</span><span></span></div>
       <div id="case-list"></div>
       <p class="meta">In a live program, I would pull every account matching each pattern. These four are the worked examples.</p>
     </nav>
