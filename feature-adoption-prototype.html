@@ -99,7 +99,7 @@
     th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
     .excluded { background: var(--blush); color: var(--rosewood); }
     button { background: none; padding: 0; border: 0; min-height: 44px; text-align: left; }
-    .case-button { width: 100%; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1fr) minmax(0,1.15fr) auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
+    .case-button { width: 100%; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr) auto; align-items: center; gap: 12px; padding: 18px 0; font-size: 1rem; }
     .case-button[aria-current="true"] { color: var(--ink); }
     .route { color: var(--lagoon); font-weight: 700; }
     .method { margin-top: 22px; }
@@ -114,7 +114,7 @@
       .step { margin-top: 28px; }
       .case-button { grid-template-columns: 1fr auto; gap: 4px; }
       .case-button .hint, .case-button .route { grid-column: 1; }
-      .arrow { grid-area: 1 / 2 / 3; }
+      .arrow { grid-area: 1 / 2 / 4; }
       table { table-layout: fixed; font-size: .875rem; }
       th, td { padding: 6px 2px; }
     }
@@ -372,9 +372,9 @@
         const button = add(caseList, "button", "case-button");
         button.type = "button";
         if (account.id === selectedId) button.setAttribute("aria-current", "true");
-        add(button, "span", "route", routeFor(account, comparison(account)).title);
-        add(button, "span", "hint", account.headline);
         add(button, "span", "", account.name);
+        add(button, "span", "hint", account.headline);
+        add(button, "span", "route", routeFor(account, comparison(account)).title);
         add(button, "span", "arrow", "→").setAttribute("aria-hidden", "true");
         button.addEventListener("click", function() { window.location.hash = account.id; });
       });
