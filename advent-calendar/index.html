@@ -754,13 +754,31 @@
       <p id="modal-copy" class="modal-copy"></p>
 
       <div class="modal-actions">
-        <button type="button" id="copy-quote-btn" class="btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          <span id="copy-btn-text">Copy Quote</span>
-        </button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="share-meme-btn" class="btn-secondary" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+              <polyline points="16 6 12 2 8 6"/>
+              <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span id="share-meme-btn-text">Share Meme</span>
+          </button>
+          <button type="button" id="copy-image-btn" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span id="copy-image-btn-text">Copy Image</span>
+          </button>
+          <button type="button" id="copy-quote-btn" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copy-btn-text">Copy Caption</span>
+          </button>
+        </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" id="modal-prev-btn" class="btn-secondary" hidden>
             &larr; Prev Door
@@ -1192,6 +1210,10 @@
       const modalArtWrap = document.getElementById('modal-art-wrap');
       const modalTitle = document.getElementById('modal-title');
       const modalCopy = document.getElementById('modal-copy');
+      const shareMemeBtn = document.getElementById('share-meme-btn');
+      const shareMemeBtnText = document.getElementById('share-meme-btn-text');
+      const copyImageBtn = document.getElementById('copy-image-btn');
+      const copyImageBtnText = document.getElementById('copy-image-btn-text');
       const copyQuoteBtn = document.getElementById('copy-quote-btn');
       const copyBtnText = document.getElementById('copy-btn-text');
       const modalPrevBtn = document.getElementById('modal-prev-btn');
@@ -1341,7 +1363,9 @@
         modalArtWrap.replaceChildren(img);
         modalTitle.textContent = data.headline;
         modalCopy.textContent = data.copy;
-        copyBtnText.textContent = 'Copy Quote';
+        shareMemeBtnText.textContent = 'Share Meme';
+        copyImageBtnText.textContent = 'Copy Image';
+        copyBtnText.textContent = 'Copy Caption';
 
         // Previous Door button
         if (day > 1) {
@@ -1434,26 +1458,162 @@
         }
       });
 
-      // Copy Quote (iframe-safe fallback)
-      copyQuoteBtn.addEventListener('click', () => {
-        if (!activeModalDay) return;
-        const data = DAYS_DATA[activeModalDay - 1];
-        const text = `Day ${data.day} — ${data.headline}: ${data.copy} (The Unofficial Customer Education Advent Calendar)`;
+      // Social sharing helpers: Native Share (mobile) + Copy Image (desktop w/ download fallback) + Copy Caption
+      const SHARE_URL = 'https://clea-mahoney.github.io/clea-portfolio/advent-calendar/';
 
+      function buildShareText(data) {
+        return `Day ${data.day}: ${data.headline}\n${data.copy}\n\n${SHARE_URL}`;
+      }
+
+      function supportsMobileFileShare() {
+        if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
+        if (!window.matchMedia('(pointer: coarse)').matches) return false;
+        try {
+          const probe = new File([''], 'meme.jpg', { type: 'image/jpeg' });
+          return navigator.canShare({ files: [probe] });
+        } catch (err) {
+          return false;
+        }
+      }
+
+      if (supportsMobileFileShare()) {
+        shareMemeBtn.hidden = false;
+        copyImageBtn.hidden = true;
+      } else {
+        shareMemeBtn.hidden = true;
+        copyImageBtn.hidden = false;
+      }
+
+      function triggerImageDownload(blob, day) {
+        const padded = String(day).padStart(2, '0');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `customer-ed-advent-day-${padded}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function imageBlobToPng(blob) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = img.naturalWidth;
+              canvas.height = img.naturalHeight;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0);
+              canvas.toBlob((pngBlob) => {
+                URL.revokeObjectURL(url);
+                if (pngBlob) resolve(pngBlob);
+                else reject(new Error('PNG conversion failed'));
+              }, 'image/png');
+            } catch (err) {
+              URL.revokeObjectURL(url);
+              reject(err);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error('Image load failed'));
+          };
+          img.src = url;
+        });
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (err) {
+            // Fall through to legacy textarea fallback
+          }
+        }
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
+        let ok = false;
         try {
-          document.execCommand('copy');
-          copyBtnText.textContent = 'Copied!';
-          showToast('Quote copied to clipboard.');
+          ok = document.execCommand('copy');
         } catch (err) {
-          showToast('Could not copy automatically — please copy from the card.');
+          ok = false;
         }
         document.body.removeChild(ta);
+        return ok;
+      }
+
+      shareMemeBtn.addEventListener('click', async () => {
+        if (!activeModalDay) return;
+        const data = DAYS_DATA[activeModalDay - 1];
+        const padded = String(data.day).padStart(2, '0');
+        try {
+          const res = await fetch(data.image);
+          const blob = await res.blob();
+          const file = new File([blob], `customer-ed-advent-day-${padded}.jpg`, { type: 'image/jpeg' });
+          await navigator.share({
+            title: data.headline,
+            text: buildShareText(data),
+            files: [file]
+          });
+          shareMemeBtnText.textContent = 'Shared!';
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          try {
+            const res = await fetch(data.image);
+            const blob = await res.blob();
+            triggerImageDownload(blob, data.day);
+            await copyTextToClipboard(buildShareText(data));
+            shareMemeBtnText.textContent = 'Saved!';
+            showToast('Meme saved and caption copied. Ready to post.');
+          } catch (fallbackErr) {
+            showToast('Could not share automatically. Right-click or long-press the image to save.');
+          }
+        }
+      });
+
+      copyImageBtn.addEventListener('click', async () => {
+        if (!activeModalDay) return;
+        const data = DAYS_DATA[activeModalDay - 1];
+        try {
+          const res = await fetch(data.image);
+          const blob = await res.blob();
+          if (navigator.clipboard && typeof navigator.clipboard.write === 'function' && typeof ClipboardItem !== 'undefined') {
+            try {
+              const pngBlob = await imageBlobToPng(blob);
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+              copyImageBtnText.textContent = 'Copied!';
+              showToast('Meme image copied. Paste directly into LinkedIn or Slack.');
+              return;
+            } catch (clipErr) {
+              // Fall back to direct image download
+            }
+          }
+          triggerImageDownload(blob, data.day);
+          copyImageBtnText.textContent = 'Saved!';
+          showToast('Meme image saved. Ready to upload to LinkedIn or Slack.');
+        } catch (err) {
+          showToast('Could not copy image. Right-click the meme to copy or save it.');
+        }
+      });
+
+      copyQuoteBtn.addEventListener('click', async () => {
+        if (!activeModalDay) return;
+        const data = DAYS_DATA[activeModalDay - 1];
+        const ok = await copyTextToClipboard(buildShareText(data));
+        if (ok) {
+          copyBtnText.textContent = 'Copied!';
+          showToast('Caption and calendar link copied.');
+        } else {
+          showToast('Could not copy automatically. Please copy from the card.');
+        }
       });
 
       /* ========================================================================
