@@ -1590,7 +1590,7 @@
               const pngBlob = await imageBlobToPng(blob);
               await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
               copyImageBtnText.textContent = 'Copied!';
-              showToast('Meme image copied. Paste directly into LinkedIn or Slack.');
+              showToast('Image copied. Paste it anywhere to share.');
               return;
             } catch (clipErr) {
               // Fall back to direct image download
@@ -1598,7 +1598,7 @@
           }
           triggerImageDownload(blob, data.day);
           copyImageBtnText.textContent = 'Saved!';
-          showToast('Meme image saved. Ready to upload to LinkedIn or Slack.');
+          showToast('Image saved. Ready to upload anywhere.');
         } catch (err) {
           showToast('Could not copy image. Right-click the meme to copy or save it.');
         }
