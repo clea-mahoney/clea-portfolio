@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Unofficial Customer Education Advent Calendar — 24 Days of "Can You Just Make a Quick Video?"</title>
+  <meta name="description" content="The Unofficial Customer Education Advent Calendar: 24 Days of 'Can You Just Make a Quick Video?' — brutally honest memes, hot takes, and jokes for Customer Ed pros." />
+  <link rel="canonical" href="https://clea-mahoney.github.io/clea-portfolio/advent-calendar/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clea-mahoney.github.io/clea-portfolio/advent-calendar/" />
+  <meta property="og:title" content="The Unofficial Customer Education Advent Calendar" />
+  <meta property="og:description" content="24 Days of &ldquo;Can You Just Make a Quick Video?&rdquo; — memes and jokes for Customer Ed pros." />
+  <meta property="og:image" content="https://clea-mahoney.github.io/clea-portfolio/advent-calendar/images/door-01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — CRISP SCANDINAVIAN WINTER (WCAG 2.1 AA)
+       ========================================================================== */
+    :root {
+      --navy: #0F1B2D;
+      --slate: #16253B;
+      --slate-light: #1E3250;
+      --frost: #A9CDE8;
+      --frost-pale: #DCECF7;
+      --cream: #F8F4EC;
+      --cream-warm: #EFE8D9;
+      --brass: #C9A461;
+      --brass-light: #DFC084;
+      --brass-glow: rgba(201, 164, 97, 0.36);
+      --ink: #0F1B2D;
+      --ink-muted: #3A4B63;
+      --danger: #B84233;
+      --focus-ring: #F2D391;
+
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 32px rgba(5, 11, 20, 0.45);
+      --shadow-modal: 0 28px 70px rgba(4, 10, 18, 0.75);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--frost-pale);
+      background: radial-gradient(circle at 50% 0%, #192D47 0%, var(--navy) 62%, #0A1320 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 1000;
+      box-shadow: var(--shadow-card);
+    }
+    .skip-link:focus {
+      top: 16px;
+      outline: 3px solid var(--brass-light);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Snowfall & Celebration Canvases */
+    #snow-canvas,
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 0; }
+    #celebration-canvas { z-index: 200; }
+
+    /* Preview Mode Banner */
+    .preview-banner {
+      display: none;
+      position: relative;
+      z-index: 30;
+      background: #1C3550;
+      border-bottom: 1px solid var(--brass);
+      color: var(--cream);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .preview-banner.active {
+      display: block;
+    }
+    .preview-banner strong {
+      color: var(--brass-light);
+    }
+
+    /* ==========================================================================
+       HEADER (CLEAN, UNBRANDED, NO EYEBROW/KICKER)
+       ========================================================================== */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 52px 24px 28px;
+      text-align: center;
+    }
+
+    .site-title {
+      font-size: clamp(2rem, 4.6vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      margin: 0 auto 14px;
+      max-width: 860px;
+    }
+
+    .site-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      font-weight: 500;
+      color: var(--frost);
+      margin: 0 auto 24px;
+      max-width: 640px;
+    }
+
+    .progress-pill-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(22, 37, 59, 0.85);
+      border: 1.5px solid rgba(201, 164, 97, 0.55);
+      color: var(--cream);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(5, 11, 20, 0.35);
+    }
+
+    .progress-pill .pill-accent {
+      color: var(--brass-light);
+    }
+
+    /* ==========================================================================
+       MAIN CALENDAR GRID — 3 DESKTOP / 2 TABLET / 1 MOBILE
+       ========================================================================== */
+    .calendar-main {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 72px;
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    @media (max-width: 920px) {
+      .doors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        padding: 36px 18px 20px;
+      }
+      .calendar-main {
+        padding: 16px 18px 56px;
+      }
+      .doors-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ==========================================================================
+       DOOR CARD BUTTON
+       ========================================================================== */
+    .door-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px 16px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(28, 47, 74, 0.88) 0%, rgba(18, 32, 52, 0.94) 100%);
+      border: 1.5px solid rgba(169, 205, 232, 0.2);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: left;
+      color: var(--frost-pale);
+      font-family: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      min-height: 44px;
+    }
+
+    .door-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .door-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0B1524;
+      margin-bottom: 14px;
+    }
+
+    .door-visual svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Door Leaf Swinging Open */
+    .door-leaf-group {
+      transform-origin: 18% 50%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .door-card.state-opened .door-leaf-group {
+      transform: perspective(600px) rotateY(-56deg) translateX(-6px);
+      opacity: 0.84;
+    }
+
+    .door-interior-glow {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .door-card.state-opened .door-interior-glow {
+      opacity: 1;
+    }
+
+    /* Available State */
+    .door-card.state-available {
+      border-color: var(--brass-light);
+      box-shadow: 0 0 0 2px rgba(201, 164, 97, 0.24), 0 14px 32px rgba(5, 11, 20, 0.55), 0 0 28px var(--brass-glow);
+    }
+    .door-card.state-available:hover {
+      border-color: #F4DB9F;
+      box-shadow: 0 0 0 3px rgba(201, 164, 97, 0.38), 0 18px 36px rgba(5, 11, 20, 0.65), 0 0 34px rgba(201, 164, 97, 0.48);
+    }
+
+    /* Nudge Highlight when user skips ahead */
+    .door-card.nudge-highlight {
+      animation: nudgePulse 1.1s ease-in-out 2;
+    }
+    @keyframes nudgePulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(201, 164, 97, 0.25), 0 14px 32px rgba(5, 11, 20, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(242, 211, 145, 0.72), 0 0 40px rgba(242, 211, 145, 0.65); }
+    }
+
+    /* Opened State */
+    .door-card.state-opened {
+      border-color: rgba(201, 164, 97, 0.52);
+      background: linear-gradient(180deg, rgba(30, 52, 78, 0.9) 0%, rgba(19, 34, 54, 0.95) 100%);
+    }
+
+    /* Locked States */
+    .door-card.state-locked-seq {
+      opacity: 0.9;
+    }
+    .door-card.state-locked-future {
+      opacity: 0.82;
+    }
+
+    .frost-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(220, 236, 247, 0.2) 0%, rgba(169, 205, 232, 0.1) 50%, rgba(15, 27, 45, 0.52) 100%);
+      backdrop-filter: blur(1.5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .lock-badge-overlay {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 27, 45, 0.9);
+      border: 1px solid rgba(169, 205, 232, 0.45);
+      color: var(--frost-pale);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .corner-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(15, 27, 45, 0.9);
+      border: 1.5px solid rgba(201, 164, 97, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brass-light);
+      pointer-events: none;
+    }
+
+    .door-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .door-label {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .door-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-available {
+      background: var(--brass-light);
+      color: var(--ink);
+    }
+
+    .pill-opened {
+      background: rgba(201, 164, 97, 0.16);
+      border: 1px solid rgba(201, 164, 97, 0.55);
+      color: var(--brass-light);
+    }
+
+    .pill-locked-seq {
+      background: rgba(15, 27, 45, 0.78);
+      border: 1px solid rgba(169, 205, 232, 0.3);
+      color: var(--frost);
+    }
+
+    .pill-locked-future {
+      background: rgba(169, 205, 232, 0.14);
+      border: 1px solid rgba(169, 205, 232, 0.3);
+      color: var(--frost-pale);
+    }
+
+    /* ==========================================================================
+       TOAST / ARIA-LIVE NOTIFICATION (NO LEFT-BORDER ACCENT)
+       ========================================================================== */
+    .toast-region {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      width: min(92vw, 520px);
+      pointer-events: none;
+    }
+
+    .toast-box {
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--brass);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      font-size: 0.95rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       ACCESSIBLE MODAL DIALOG (CREAM PAPER, NO CATEGORY PILLS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 14, 24, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      border: 2px solid var(--brass);
+      padding: 26px 28px 24px;
+      animation: modalIn 0.24s ease-out;
+    }
+
+    @media (max-width: 560px) {
+      .modal-dialog {
+        padding: 18px 16px 18px;
+      }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .day-label-top {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .modal-close-icon {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(15, 27, 45, 0.22);
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease;
+    }
+    .modal-close-icon:hover {
+      background: rgba(15, 27, 45, 0.08);
+    }
+
+    .modal-art-wrap {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1.5px solid rgba(15, 27, 45, 0.14);
+      background: #FFFFFF;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 27, 45, 0.08);
+    }
+
+    .modal-art-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .modal-art-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 55vh;
+      object-fit: contain;
+      background: #0F1B2D;
+    }
+
+    .modal-title {
+      font-size: clamp(1.3rem, 3vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .modal-copy {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 27, 45, 0.12);
+    }
+
+    .btn-secondary,
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid rgba(15, 27, 45, 0.3);
+    }
+    .btn-secondary:hover {
+      background: rgba(15, 27, 45, 0.07);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--cream);
+      border: 1.5px solid var(--navy);
+    }
+    .btn-primary:hover {
+      background: var(--slate-light);
+      border-color: var(--slate-light);
+    }
+
+    .btn-primary:disabled {
+      background: rgba(15, 27, 45, 0.14);
+      border-color: rgba(15, 27, 45, 0.22);
+      color: var(--ink-muted);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid rgba(169, 205, 232, 0.16);
+      background: rgba(11, 21, 36, 0.78);
+      padding: 28px 24px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-credit {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--frost);
+    }
+    .footer-credit strong {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(22, 37, 59, 0.7);
+      border: 1px solid rgba(169, 205, 232, 0.32);
+      color: var(--frost-pale);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .footer-btn:hover {
+      background: rgba(30, 50, 80, 0.9);
+      border-color: var(--brass-light);
+    }
+    .footer-btn[aria-pressed="true"] {
+      background: var(--brass-light);
+      color: var(--ink);
+      border-color: var(--brass-light);
+    }
+    .footer-btn.confirm-danger {
+      background: var(--danger);
+      border-color: #E38B7E;
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       REDUCED MOTION SUPPORT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #snow-canvas, #celebration-canvas {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#calendar-grid" class="skip-link">Skip to Advent Calendar doors</a>
+
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Creator Preview Mode Banner -->
+  <div id="preview-banner" class="preview-banner" role="status">
+    <strong>Preview Mode Active</strong> — All 24 doors unlocked for inspection. Saved visitor progress is untouched.
+  </div>
+
+  <!-- Clean Unbranded Header -->
+  <header class="site-header">
+    <h1 class="site-title">The Unofficial Customer Education Advent Calendar</h1>
+    <p class="site-subtitle">24 Days of &ldquo;Can You Just Make a Quick Video?&rdquo;</p>
+    <div class="progress-pill-wrap">
+      <div class="progress-pill" role="status" aria-live="polite">
+        Opened: <span id="opened-count" class="pill-accent">0</span> / 24
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Calendar Grid -->
+  <main class="calendar-main" id="calendar-grid">
+    <div class="doors-grid" id="doors-grid" role="list" aria-label="24 Advent Calendar Doors"></div>
+  </main>
+
+  <!-- Low-Key Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-credit">Made by <strong>Clea Mahoney</strong></p>
+      <div class="footer-controls">
+        <button type="button" id="preview-toggle-btn" class="footer-btn" aria-pressed="false">
+          Preview Mode: Off
+        </button>
+        <button type="button" id="reset-progress-btn" class="footer-btn">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Modal Dialog -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div
+      id="modal-dialog"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <span id="modal-day-label" class="day-label-top">Day 1</span>
+        <button type="button" id="modal-close-x" class="modal-close-icon" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div id="modal-art-wrap" class="modal-art-wrap"></div>
+
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-copy" class="modal-copy"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="copy-quote-btn" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copy-btn-text">Copy Quote</span>
+        </button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="modal-prev-btn" class="btn-secondary" hidden>
+            &larr; Prev Door
+          </button>
+          <button type="button" id="modal-next-btn" class="btn-primary" hidden>
+            Next Door &rarr;
+          </button>
+          <button type="button" id="modal-close-btn" class="btn-secondary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Polite ARIA-Live Toast Region -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div id="toast-box" class="toast-box"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. ALL 24 REALISTIC MEME REVEALS (images/door-01.jpg through images/door-24.jpg)
+         ======================================================================== */
+      const DAYS_DATA = [
+        {
+          day: 1,
+          image: "images/door-01.jpg",
+          alt: "Photorealistic night-time home office meme: exhausted tech professional in glasses and a dark teal sweater sitting deadpan between a video editing timeline monitor and a chat monitor, with a floating message reading Should only take like 15 mins, right? Sent 4:58 PM in #urgent-requests.",
+          headline: '“Can You Just Make a Quick Video?”',
+          copy: '“Should only take like 15 mins, right?” — Spoken by someone who has never written a script, chased a ghosting SME, recorded 19 takes over a leaf blower, or edited captions after an unannounced UI change.'
+        },
+        {
+          day: 2,
+          image: "images/door-02.jpg",
+          alt: "Photorealistic This Is Fine meme parody: calm golden-brown beagle in a navy bowler hat sitting at a wooden table inside a burning room with an LMS MIGRATION mug and a speech bubble reading This is fine.",
+          headline: 'This Is Fine (LMS Migration Edition)',
+          copy: 'Everything is on fire, SCORM files are melting, Q4 launch is tomorrow, and your coffee is the only thing holding the academy together.'
+        },
+        {
+          day: 3,
+          image: "images/door-03.jpg",
+          alt: "Photorealistic Distracted Boyfriend street-photo meme: man labeled Product & Sales turning back to stare at a woman in red labeled Just Make a Quick Video while his annoyed girlfriend labeled Actual Learning Strategy glares.",
+          headline: 'Distracted Stakeholders',
+          copy: 'Every quarterly planning meeting: ignoring a sustainable learning strategy to chase the shiny distraction of “Just Make a Quick Video.”'
+        },
+        {
+          day: 4,
+          image: "images/door-04.jpg",
+          alt: "Photorealistic two-row rejection and approval meme: bearded man in an orange puffer jacket rejecting Reading the 3-step Help Doc in the top row and approving Filing a P1 Support Ticket in the bottom row.",
+          headline: 'Customer Troubleshooting Logic',
+          copy: 'Why spend 12 seconds reading a crisp 3-step Help Doc when you can file a P1 Support Ticket and demand an emergency live call?'
+        },
+        {
+          day: 5,
+          image: "images/door-05.jpg",
+          alt: "Photorealistic three-way pointing meme in a warehouse: three office workers in matching red-and-blue hoodies labeled Product, Customer Success, and Support pointing at each other under the caption WHO OWNS CUSTOMER ONBOARDING?",
+          headline: 'Who Owns Customer Onboarding?',
+          copy: 'Product says it’s CS. CS says it’s Support. Support says it’s Customer Ed. Meanwhile, the customer is still stuck on Step 1.'
+        },
+        {
+          day: 6,
+          image: "images/door-06.jpg",
+          alt: "Photorealistic two-panel yelling at a cat meme: dramatic corporate woman yelling WE NEED A 60-MIN WEBINAR BY FRIDAY! on the left while a smug white cat behind a salad plate replies A 2-line tooltip would fix this. on the right.",
+          headline: 'The Friday Webinar Panic',
+          copy: 'Stakeholders: “WE NEED A 60-MIN WEBINAR BY FRIDAY!” Customer Ed: “A 2-line tooltip would fix this.”'
+        },
+        {
+          day: 7,
+          image: "images/door-07.jpg",
+          alt: "Four-row Expanding Brain meme progressing from Update the help doc, Record a quick video, and Build a 12-course certification to Fix the confusing button in the UI paired with escalating glowing brain scans.",
+          headline: 'The Expanding Brain of Enablement',
+          copy: 'Why fix a confusing button in the UI when we can build a 12-course certification program around it instead?'
+        },
+        {
+          day: 8,
+          image: "images/door-08.jpg",
+          alt: "Photorealistic winter park meme: anatomical skeleton wearing a navy knit scarf and office lanyard sitting on a snowy bench with a clipboard and iced-over coffee cup beside a wooden sign reading Sent 400-word draft for \"quick review\": 6 weeks ago.",
+          headline: 'Waiting for SME Review',
+          copy: 'Sent a 400-word draft for a “quick 5-minute sanity check” six weeks ago. Their Slack status has been “In a huddle” since October.'
+        },
+        {
+          day: 9,
+          image: "images/door-09.jpg",
+          alt: "Photorealistic night-time home office photo of a glowing widescreen monitor running Onboarding_FINAL_v4.proj with a dense video editing timeline interrupted by a red-and-white alert popup reading PRODUCT UPDATE DEPLOYED: Surprise! We moved every button to the left nav!",
+          headline: 'UI Changed Right After Recording',
+          copy: '42 precision audio splices, custom zoom callouts, and 100% synced captions—obliterated 10 minutes after export by a silent left-nav redesign.'
+        },
+        {
+          day: 10,
+          image: "images/door-10.jpg",
+          alt: "Photorealistic Two Buttons Sweating meme parody: stressed tech worker wiping sweat from their forehead while hovering a hand over two glowing red arcade buttons labeled Ship accurate docs and Hit launch deadline (zero staging access).",
+          headline: 'The Launch Day Dilemma',
+          copy: 'Two impossible buttons, zero staging access, and a product launch clock ticking down to zero.'
+        },
+        {
+          day: 11,
+          image: "images/door-11.jpg",
+          alt: "Photorealistic four-row Clown Putting on Makeup meme progressing from Product says the UI refresh is \"mostly cosmetic.\" to Re-recording 47 videos at 11 PM before the webinar, paired with a tired office worker applying full clown makeup.",
+          headline: '“Mostly Cosmetic” UI Refresh',
+          copy: 'Product called it a “minor visual refresh.” Every single button in our 60-course academy is now in witness protection.'
+        },
+        {
+          day: 12,
+          image: "images/door-12.jpg",
+          alt: "Photorealistic dusk street-portrait tapping-temple meme: sharp-dressed man in a dark blazer and black turtleneck smirking and tapping his temple, captioned CAN'T HAVE LOW LMS ENGAGEMENT IF NOBODY KNOWS THEIR LOGIN.",
+          headline: 'Galaxy-Brain LMS Strategy',
+          copy: 'Can’t have low LMS engagement if nobody knows their login.'
+        },
+        {
+          day: 13,
+          image: "images/door-13.jpg",
+          alt: "Photorealistic museum gallery photo of a vintage beige 3.5-inch floppy disk labeled SCORM 1.2 under spotlights on a velvet pedestal above a brass plaque reading SCORM 1.2 (2001): Somehow still powering enterprise training.",
+          headline: 'SCORM 1.2 in 2026',
+          copy: 'AI can write code and fold proteins, yet enterprise customer education is still powered by a 2001 zip-file standard that loses progress if you sneeze.'
+        },
+        {
+          day: 14,
+          image: "images/door-14.jpg",
+          alt: "Photorealistic fiery puppet meme: fuzzy red plush puppet with wide staring eyes and raised arms backlit by roaring flames, captioned ME ARCHIVING THE 4-YEAR-OLD LEGACY LMS WITHOUT RUNNING A MIGRATION SCRIPT.",
+          headline: 'Archiving the Legacy LMS',
+          copy: 'Do I have a backup of the 2021 compliance SCORM files? No. Am I sleeping better than I have in years? Absolutely.'
+        },
+        {
+          day: 15,
+          image: "images/door-15.jpg",
+          alt: "Photorealistic close-up of a vintage beige CRT monitor displaying a retro eLearning window titled Interactive_Module_v1.exe, Slide 14 of 89, filled with a dense wall of tiny text, a False checkbox for Is this interactive?, and a tiny Click Next button.",
+          headline: '“Make It Interactive!”',
+          copy: 'What stakeholders actually mean when they ask for an “interactive eLearning experience”: a 900-word wall of text with a Click Next button.'
+        },
+        {
+          day: 16,
+          image: "images/door-16.jpg",
+          alt: "Photorealistic Change My Mind campus lawn meme: confident person in a navy sweater holding a coffee mug behind a folding table with a white banner reading Most training problems are actually UX problems. CHANGE MY MIND.",
+          headline: 'Change My Mind',
+          copy: 'Most “training problems” are actually UX problems wearing a trench coat. Change my mind.'
+        },
+        {
+          day: 17,
+          image: "images/door-17.jpg",
+          alt: "Photorealistic live-action Is This a Pigeon meme parody: earnest executive in glasses and a navy blazer gesturing outdoors toward a glowing winged 64-slide PowerPoint deck labeled A 64-slide PowerPoint deck, with yellow subtitle Is this Customer Education?",
+          headline: 'Is This Customer Education?',
+          copy: 'Stakeholder gesturing earnestly at a 64-slide internal PowerPoint deck from 2021: “Can we just upload this to the academy?”'
+        },
+        {
+          day: 18,
+          image: "images/door-18.jpg",
+          alt: "Photorealistic two-panel swimming pool meme: above water, a smiling executive lifts a joyful child labeled AI Chatbot Wrapper while another person splashes labeled Help Center Docs; underwater, a skeleton sits calmly in a patio chair labeled 2022 Onboarding Videos.",
+          headline: 'The AI Copilot Priorities',
+          copy: 'Execs: “We need an AI-powered learning copilot!” Meanwhile, our flagship onboarding video still shows a logo we retired three CEOs ago.'
+        },
+        {
+          day: 19,
+          image: "images/door-19.jpg",
+          alt: "Photorealistic Hide the Pain corporate stock-photo meme: polite gray-haired man at a desk holding a coffee mug with a forced smile and exhausted eyes, captioned WHEN SALES PROMISES WHITE-GLOVE TRAINING TO A $49/MO STARTER TIER.",
+          headline: 'Hide the Pain',
+          copy: 'Smiling warmly on the handoff call when Sales promises custom white-glove training to a $49/month starter tier.'
+        },
+        {
+          day: 20,
+          image: "images/door-20.jpg",
+          alt: "Photorealistic deadpan corporate cubicle photo: an unimpressed office worker holding a coffee mug next to a neon retro GAMIFY-O-MATIC arcade cabinet spilling plastic gold stars and a trophy reading TOP 1% COMPLIANCE CLICKER.",
+          headline: '“Just Add Gamification!”',
+          copy: 'Adult learners want to finish their job in 3 minutes, not unlock a “Top 1% Compliance Clicker” trophy on a corporate leaderboard.'
+        },
+        {
+          day: 21,
+          image: "images/door-21.jpg",
+          alt: "Photorealistic behind-the-scenes photo of a chaotic home recording studio with a glowing ring light, boom mic, crooked acoustic foam, barking golden retriever, clapperboard reading TAKE 47 and \"2-MIN QUICK VIDEO\", and digital clock reading 4 HRS ELAPSED.",
+          headline: 'The “Quick 2-Minute” Video Behind the Scenes',
+          copy: 'Ring light, acoustic foam, a barking dog, Take 47 on the clapperboard, and 4 hours elapsed for 120 seconds of runtime.'
+        },
+        {
+          day: 22,
+          image: "images/door-22.jpg",
+          alt: "Photorealistic two-panel diptych meme: on the left, a cobwebbed parchment scroll on a velvet pillow labeled RELEASE NOTES and Views: 0; on the right, a glowing laptop screen showing #general — 142 REPLIES screaming WAIT WHEN DID THIS CHANGE?! and Did anyone tell customers?!",
+          headline: 'Nobody Read the Release Notes',
+          copy: 'You spent 6 hours crafting pristine, scannable release notes—only for Slack to erupt with “WAIT WHEN DID THIS CHANGE?!”'
+        },
+        {
+          day: 23,
+          image: "images/door-23.jpg",
+          alt: "Photorealistic conspiracy corkboard meme: frantic Customer Education manager holding tangled red yarn in front of a corkboard connecting pinned cards labeled VIDEO VIEWS, TICKET DEFLECTION, NRR %, and a giant yellow sticky note reading VIBES.",
+          headline: 'Proving Training ROI to Execs',
+          copy: 'Connecting Video Views, Ticket Deflection, NRR, and pure Vibes with red yarn five minutes before the QBR.'
+        },
+        {
+          day: 24,
+          image: "images/door-24.jpg",
+          alt: "Photorealistic overhead flat-lay photograph of an ornate Scandinavian navy-and-gold-foil printed Certificate of Survival on cream cotton paper reading Officially Survived Another Year of \"Can You Just Make a Quick Video?\" Completion Status: 100%, Valid Until Next UI Redesign, alongside a brass wax seal, evergreen sprig, and mug of cocoa.",
+          headline: 'Certificate of Customer Education Survival',
+          copy: 'You survived another year of surprise UI changes, ghosting SMEs, SCORM gremlins, and “quick video” requests. No post-course quiz required to claim your holiday break.'
+        }
+      ];
+
+      /* ========================================================================
+         2. 24 DISTINCT ORNATE SCANDINAVIAN DOORS (+ 6 GAG DOORS)
+         ======================================================================== */
+      const DOOR_PALETTES = [
+        { door: '#24445A', trim: '#DCECF7', accent: '#DFC084', wall: '#122033' },
+        { door: '#1D3B3A', trim: '#C9A461', accent: '#F8F4EC', wall: '#0E1C24' },
+        { door: '#364A63', trim: '#DFC084', accent: '#DCECF7', wall: '#132134' },
+        { door: '#592B36', trim: '#DFC084', accent: '#F8F4EC', wall: '#201520' },
+        { door: '#234654', trim: '#A9CDE8', accent: '#DFC084', wall: '#102030' },
+        { door: '#3F5563', trim: '#F8F4EC', accent: '#C9A461', wall: '#162430' },
+        { door: '#2B3B4E', trim: '#C9A461', accent: '#DCECF7', wall: '#101A28' },
+        { door: '#1C4234', trim: '#DFC084', accent: '#F8F4EC', wall: '#0D211B' }
+      ];
+
+      const GAG_DOORS = {
+        5: `
+          <!-- Tiny crooked brass plaque -->
+          <g transform="rotate(-7 120 206)">
+            <rect x="64" y="192" width="112" height="26" rx="4" fill="#C9A461" stroke="#0F1B2D" stroke-width="1.8"/>
+            <text x="120" y="209" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="800" fill="#0F1B2D" text-anchor="middle">QA PASSED ✓</text>
+          </g>`,
+        9: `
+          <!-- Crooked masking tape label -->
+          <g transform="rotate(-6 120 176)">
+            <rect x="38" y="160" width="164" height="32" rx="2" fill="#EFE4C4" stroke="#B8A984" stroke-width="1.5"/>
+            <text x="120" y="180" font-family="monospace" font-size="10.5" font-weight="700" fill="#0F1B2D" text-anchor="middle">DOOR_09_FINAL_v3</text>
+          </g>`,
+        13: `
+          <!-- Small yellow sticky note -->
+          <g transform="rotate(6 126 176)">
+            <rect x="66" y="142" width="116" height="68" rx="3" fill="#F9E57B" stroke="#C4AE3F" stroke-width="1.8"/>
+            <text x="124" y="170" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="800" fill="#B84233" text-anchor="middle">404:</text>
+            <text x="124" y="188" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" fill="#0F1B2D" text-anchor="middle">Door Not Found</text>
+          </g>`,
+        15: `
+          <!-- Dated LMS Screen with tiny Click Next button -->
+          <g>
+            <rect x="58" y="122" width="124" height="106" rx="5" fill="#E8E4DC" stroke="#0F1B2D" stroke-width="2"/>
+            <rect x="58" y="122" width="124" height="20" rx="3" fill="#16253B"/>
+            <text x="120" y="135" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" fill="#F8F4EC" text-anchor="middle">LMS v1.2 — Slide 15</text>
+            <rect x="70" y="152" width="100" height="6" rx="2" fill="#7D8D9E"/>
+            <rect x="70" y="164" width="88" height="6" rx="2" fill="#7D8D9E"/>
+            <rect x="70" y="176" width="94" height="6" rx="2" fill="#7D8D9E"/>
+            <rect x="114" y="196" width="58" height="20" rx="4" fill="#C9A461" stroke="#0F1B2D" stroke-width="1.5"/>
+            <text x="143" y="209" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="800" fill="#0F1B2D" text-anchor="middle">Click Next</text>
+          </g>`,
+        18: `
+          <!-- Yellow/navy hazard ribbon -->
+          <g transform="rotate(-11 120 176)">
+            <rect x="16" y="160" width="208" height="30" fill="#F2C94C" stroke="#0F1B2D" stroke-width="2"/>
+            <text x="120" y="179" font-family="DM Sans, sans-serif" font-size="10.5" font-weight="800" fill="#0F1B2D" text-anchor="middle">PENDING SME REVIEW</text>
+          </g>`,
+        22: `
+          <!-- Tiny Do Not Peek wax seal -->
+          <g>
+            <circle cx="120" cy="186" r="24" fill="#A83232" stroke="#F8F4EC" stroke-width="2"/>
+            <text x="120" y="183" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="800" fill="#F8F4EC" text-anchor="middle">DO NOT</text>
+            <text x="120" y="195" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="800" fill="#DFC084" text-anchor="middle">PEEK</text>
+          </g>`
+      };
+
+      function buildDoorSVG(day) {
+        const p = DOOR_PALETTES[(day - 1) % DOOR_PALETTES.length];
+        const styleIdx = (day - 1) % 8;
+        const isArch = day % 2 === 1;
+        const askewTransform = day === 22 ? 'transform="rotate(2.2 120 160)"' : '';
+        const numberTransform = day === 5 ? 'transform="rotate(180 120 76)"' : '';
+
+        let detail = '';
+        if (styleIdx === 0) {
+          detail = `
+            <rect x="64" y="116" width="112" height="58" rx="4" fill="none" stroke="${p.trim}" stroke-width="2.2" opacity="0.72"/>
+            <rect x="64" y="188" width="112" height="66" rx="4" fill="none" stroke="${p.trim}" stroke-width="2.2" opacity="0.72"/>
+            <circle cx="120" cy="145" r="18" fill="none" stroke="#2D6A4F" stroke-width="7"/>
+            <circle cx="120" cy="127" r="4" fill="${p.accent}"/>`;
+        } else if (styleIdx === 1) {
+          detail = `
+            <line x1="92" y1="110" x2="92" y2="264" stroke="${p.wall}" stroke-width="2" opacity="0.5"/>
+            <line x1="120" y1="110" x2="120" y2="264" stroke="${p.wall}" stroke-width="2" opacity="0.5"/>
+            <line x1="148" y1="110" x2="148" y2="264" stroke="${p.wall}" stroke-width="2" opacity="0.5"/>
+            <rect x="70" y="118" width="100" height="50" rx="6" fill="#DCECF7" opacity="0.28" stroke="${p.trim}" stroke-width="2"/>
+            <line x1="120" y1="118" x2="120" y2="168" stroke="${p.trim}" stroke-width="2"/>
+            <line x1="70" y1="143" x2="170" y2="143" stroke="${p.trim}" stroke-width="2"/>`;
+        } else if (styleIdx === 2) {
+          detail = `
+            <polyline points="62,142 120,112 178,142" fill="none" stroke="${p.accent}" stroke-width="2.5" opacity="0.75"/>
+            <polyline points="62,164 120,134 178,164" fill="none" stroke="${p.accent}" stroke-width="2.5" opacity="0.55"/>
+            <rect x="86" y="218" width="68" height="16" rx="3" fill="${p.accent}" stroke="${p.wall}" stroke-width="2"/>`;
+        } else if (styleIdx === 3) {
+          detail = `
+            <line x1="48" y1="176" x2="192" y2="176" stroke="${p.trim}" stroke-width="3.5"/>
+            <polygon points="120,120 126,136 142,136 129,146 134,162 120,152 106,162 111,146 98,136 114,136" fill="${p.accent}" opacity="0.88"/>
+            <rect x="64" y="194" width="112" height="58" rx="4" fill="none" stroke="${p.trim}" stroke-width="2.2" opacity="0.72"/>`;
+        } else if (styleIdx === 4) {
+          detail = `
+            <polygon points="120,110 156,146 120,182 84,146" fill="#A9CDE8" opacity="0.28" stroke="${p.accent}" stroke-width="2.5"/>
+            <circle cx="120" cy="214" r="14" fill="none" stroke="${p.accent}" stroke-width="3.5"/>
+            <circle cx="120" cy="200" r="4" fill="${p.accent}"/>`;
+        } else if (styleIdx === 5) {
+          detail = `
+            <rect x="62" y="118" width="48" height="134" rx="4" fill="none" stroke="${p.trim}" stroke-width="2" opacity="0.65"/>
+            <rect x="130" y="118" width="48" height="134" rx="4" fill="none" stroke="${p.trim}" stroke-width="2" opacity="0.65"/>
+            <circle cx="86" cy="152" r="7" fill="${p.accent}" opacity="0.72"/>
+            <circle cx="154" cy="152" r="7" fill="${p.accent}" opacity="0.72"/>`;
+        } else if (styleIdx === 6) {
+          detail = `
+            <path d="M68 256 L68 150 Q120 102 172 150 L172 256 Z" fill="none" stroke="${p.accent}" stroke-width="2.5" opacity="0.75"/>
+            <rect x="108" y="144" width="24" height="34" rx="4" fill="#F2C063" opacity="0.88" stroke="${p.wall}" stroke-width="2"/>`;
+        } else {
+          detail = `
+            <path d="M66 170 L66 130 A22 22 0 0 1 110 130 L110 170 Z" fill="#DCECF7" opacity="0.26" stroke="${p.trim}" stroke-width="2"/>
+            <path d="M130 170 L130 130 A22 22 0 0 1 174 130 L174 170 Z" fill="#DCECF7" opacity="0.26" stroke="${p.trim}" stroke-width="2"/>
+            <rect x="66" y="190" width="108" height="62" rx="4" fill="none" stroke="${p.accent}" stroke-width="2.2" opacity="0.7"/>`;
+        }
+
+        const doorPath = isArch
+          ? 'M46 270 L46 92 A74 74 0 0 1 194 92 L194 270 Z'
+          : 'M46 270 L46 42 L194 42 L194 270 Z';
+
+        return `
+          <svg viewBox="0 0 240 300" aria-hidden="true">
+            <defs>
+              <radialGradient id="glow-${day}" cx="50%" cy="55%" r="60%">
+                <stop offset="0%" stop-color="#F7D38C"/>
+                <stop offset="65%" stop-color="#D49A42"/>
+                <stop offset="100%" stop-color="#362414"/>
+              </radialGradient>
+            </defs>
+            <rect width="240" height="300" fill="${p.wall}"/>
+            <path d="M22 26 Q60 14 120 20 Q180 14 218 26 L218 36 L22 36 Z" fill="#DCECF7" opacity="0.85"/>
+            <g ${askewTransform}>
+              <path d="${isArch ? 'M36 274 L36 90 A84 84 0 0 1 204 90 L204 274 Z' : 'M36 274 L36 32 L204 32 L204 274 Z'}" fill="#0F1B2D" stroke="${p.trim}" stroke-width="3"/>
+              <path class="door-interior-glow" d="${doorPath}" fill="url(#glow-${day})"/>
+              <g class="door-leaf-group">
+                <path d="${doorPath}" fill="${p.door}" stroke="${p.accent}" stroke-width="2.5"/>
+                ${detail}
+                <circle cx="176" cy="182" r="6" fill="${p.accent}" stroke="#0F1B2D" stroke-width="1.5"/>
+                <g ${numberTransform}>
+                  <circle cx="120" cy="76" r="22" fill="#0F1B2D" stroke="${p.accent}" stroke-width="2.5"/>
+                  <text x="120" y="83" font-family="DM Sans, sans-serif" font-size="19" font-weight="800" fill="#F8F4EC" text-anchor="middle">${day}</text>
+                </g>
+                ${GAG_DOORS[day] || ''}
+              </g>
+            </g>
+            <rect x="20" y="272" width="200" height="14" rx="5" fill="#24445A"/>
+            <path d="M24 272 Q70 266 120 271 Q170 266 216 272 L216 277 L24 277 Z" fill="#DCECF7" opacity="0.9"/>
+          </svg>`;
+      }
+
+      /* ========================================================================
+         3. STATE, DATE-BASED LOCKING & LOCALSTORAGE
+         ======================================================================== */
+      const STORAGE_KEY = 'cust_ed_advent_v1_opened';
+      let openedDoors = new Set();
+      let previewMode = false;
+      let previewOpened = new Set();
+      let activeModalDay = null;
+      let lastFocusedBtn = null;
+      let resetConfirmTimer = null;
+
+      function isDateUnlocked(day) {
+        if (previewMode) return true;
+        const now = new Date();
+        // December is month 11 (0-indexed). Lock future days strictly in local time zone.
+        if (now.getMonth() === 11) {
+          return day <= now.getDate();
+        }
+        return true;
+      }
+
+      function isSequentiallyUnlocked(day) {
+        if (previewMode) return true;
+        return day === 1 || openedDoors.has(day - 1);
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              openedDoors = new Set(arr.filter((n) => Number.isInteger(n) && n >= 1 && n <= 24));
+            }
+          }
+        } catch (err) {
+          openedDoors = new Set();
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(openedDoors).sort((a, b) => a - b)));
+        } catch (err) {
+          // Ignore private browsing storage errors
+        }
+      }
+
+      function getActiveOpenedSet() {
+        return previewMode ? previewOpened : openedDoors;
+      }
+
+      function getNextSequentialDoor() {
+        const set = getActiveOpenedSet();
+        for (let d = 1; d <= 24; d++) {
+          if (!set.has(d)) return d;
+        }
+        return 25;
+      }
+
+      function getDoorState(day) {
+        const set = getActiveOpenedSet();
+        if (set.has(day)) return 'opened';
+        if (previewMode) return 'available';
+        if (!isDateUnlocked(day)) return 'locked-future';
+        return isSequentiallyUnlocked(day) ? 'available' : 'locked-seq';
+      }
+
+      /* ========================================================================
+         4. DOM REFERENCES & TOAST
+         ======================================================================== */
+      const gridEl = document.getElementById('doors-grid');
+      const openedCountEl = document.getElementById('opened-count');
+      const previewBannerEl = document.getElementById('preview-banner');
+      const previewToggleBtn = document.getElementById('preview-toggle-btn');
+      const resetProgressBtn = document.getElementById('reset-progress-btn');
+      const toastBoxEl = document.getElementById('toast-box');
+
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalDialog = document.getElementById('modal-dialog');
+      const modalDayLabel = document.getElementById('modal-day-label');
+      const modalArtWrap = document.getElementById('modal-art-wrap');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCopy = document.getElementById('modal-copy');
+      const copyQuoteBtn = document.getElementById('copy-quote-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCloseX = document.getElementById('modal-close-x');
+
+      let toastTimer = null;
+      function showToast(message) {
+        toastBoxEl.textContent = message;
+        toastBoxEl.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBoxEl.classList.remove('visible');
+        }, 4200);
+      }
+
+      /* ========================================================================
+         5. RENDER GRID
+         ======================================================================== */
+      function renderGrid() {
+        const activeSet = getActiveOpenedSet();
+        openedCountEl.textContent = String(activeSet.size);
+
+        gridEl.innerHTML = '';
+        const nextNeeded = getNextSequentialDoor();
+
+        DAYS_DATA.forEach((item) => {
+          const state = getDoorState(item.day);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `door-card state-${state}`;
+          btn.dataset.day = String(item.day);
+          btn.setAttribute('role', 'listitem');
+
+          let ariaLabel = '';
+          let statusHtml = '';
+          let overlayHtml = '';
+
+          if (state === 'opened') {
+            ariaLabel = `Door ${item.day}: Opened. ${item.headline}. Click to view again.`;
+            statusHtml = `<span class="door-status-pill pill-opened">&#10003; Opened</span>`;
+            overlayHtml = `
+              <div class="corner-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>`;
+          } else if (state === 'available') {
+            ariaLabel = `Door ${item.day}: Available to open.`;
+            statusHtml = `<span class="door-status-pill pill-available">Open Door ${item.day}</span>`;
+          } else if (state === 'locked-seq') {
+            ariaLabel = `Door ${item.day}: Locked. Complete Door ${nextNeeded} first.`;
+            statusHtml = `<span class="door-status-pill pill-locked-seq">Open Door ${nextNeeded} first</span>`;
+            overlayHtml = `
+              <div class="corner-badge" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+              </div>`;
+          } else {
+            ariaLabel = `Door ${item.day}: Locked until December ${item.day} in your time zone.`;
+            statusHtml = `<span class="door-status-pill pill-locked-future">Unlocks Dec ${item.day}</span>`;
+            overlayHtml = `
+              <div class="frost-overlay" aria-hidden="true">
+                <span class="lock-badge-overlay">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                  Unlocks Dec ${item.day}
+                </span>
+              </div>`;
+          }
+
+          btn.setAttribute('aria-label', ariaLabel);
+          btn.innerHTML = `
+            <div class="door-visual">
+              ${buildDoorSVG(item.day)}
+              ${overlayHtml}
+            </div>
+            <div class="door-meta">
+              <span class="door-label">Door ${item.day}</span>
+              ${statusHtml}
+            </div>`;
+
+          btn.addEventListener('click', () => openDoor(item.day, btn));
+          gridEl.appendChild(btn);
+        });
+      }
+
+      /* ========================================================================
+         6. DOOR INTERACTION & SEQUENTIAL ANTI-CHEAT (SINGLE GATEKEEPER)
+         ======================================================================== */
+      function openDoor(day, btnEl) {
+        if (day < 1 || day > 24) return;
+
+        // 1. Strict local-timezone date lock gatekeeper
+        if (!previewMode && !isDateUnlocked(day)) {
+          showToast(`Nice try. Day ${day} unlocks on December ${day}—no skipping ahead in the LMS.`);
+          return;
+        }
+
+        // 2. Strict sequential prerequisite gatekeeper
+        if (!previewMode && !isSequentiallyUnlocked(day)) {
+          const nextNeeded = getNextSequentialDoor();
+          showToast(`Complete Day ${day - 1} first. Prerequisites exist for a reason.`);
+          const targetBtn = gridEl.querySelector(`button[data-day="${nextNeeded}"]`);
+          if (targetBtn) {
+            targetBtn.classList.remove('nudge-highlight');
+            void targetBtn.offsetWidth;
+            targetBtn.classList.add('nudge-highlight');
+          }
+          return;
+        }
+
+        if (btnEl) {
+          lastFocusedBtn = btnEl;
+        }
+
+        const activeSet = getActiveOpenedSet();
+        if (!activeSet.has(day)) {
+          activeSet.add(day);
+          if (!previewMode) saveProgress();
+          renderGrid();
+          lastFocusedBtn = gridEl.querySelector(`button[data-day="${day}"]`) || lastFocusedBtn;
+        }
+
+        openModal(day);
+      }
+
+      /* ========================================================================
+         7. ACCESSIBLE MODAL DIALOG & FOCUS TRAP
+         ======================================================================== */
+      function openModal(day) {
+        const data = DAYS_DATA[day - 1];
+        if (!data) return;
+
+        activeModalDay = day;
+        modalDayLabel.textContent = `Day ${data.day}`;
+        const img = document.createElement('img');
+        img.src = data.image;
+        img.alt = data.alt || data.headline;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        modalArtWrap.replaceChildren(img);
+        modalTitle.textContent = data.headline;
+        modalCopy.textContent = data.copy;
+        copyBtnText.textContent = 'Copy Quote';
+
+        // Previous Door button
+        if (day > 1) {
+          modalPrevBtn.hidden = false;
+          modalPrevBtn.textContent = `← Door ${day - 1}`;
+        } else {
+          modalPrevBtn.hidden = true;
+        }
+
+        // Next Door button (strictly respects date locking)
+        const nextDay = day + 1;
+        if (nextDay <= 24) {
+          modalNextBtn.hidden = false;
+          if (!previewMode && !isDateUnlocked(nextDay)) {
+            modalNextBtn.disabled = true;
+            modalNextBtn.textContent = `Unlocks Dec ${nextDay}`;
+          } else {
+            modalNextBtn.disabled = false;
+            modalNextBtn.textContent = `Open Door ${nextDay} →`;
+          }
+        } else {
+          modalNextBtn.hidden = true;
+          modalNextBtn.disabled = false;
+        }
+
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalDialog.focus();
+
+        if (day === 24) {
+          triggerCelebrationBurst();
+        }
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        activeModalDay = null;
+        if (lastFocusedBtn) lastFocusedBtn.focus();
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalCloseX.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      modalPrevBtn.addEventListener('click', () => {
+        if (!activeModalDay || activeModalDay <= 1) return;
+        openDoor(activeModalDay - 1);
+      });
+
+      modalNextBtn.addEventListener('click', () => {
+        if (!activeModalDay || activeModalDay >= 24) return;
+        openDoor(activeModalDay + 1);
+      });
+
+      // Keyboard Escape, Arrow Navigation & Focus Trap
+      document.addEventListener('keydown', (e) => {
+        if (!modalBackdrop.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (e.key === 'ArrowRight' && activeModalDay && activeModalDay < 24) {
+          e.preventDefault();
+          openDoor(activeModalDay + 1);
+          return;
+        }
+        if (e.key === 'ArrowLeft' && activeModalDay && activeModalDay > 1) {
+          e.preventDefault();
+          openDoor(activeModalDay - 1);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = modalDialog.querySelectorAll('button:not([hidden]):not([disabled])');
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // Copy Quote (iframe-safe fallback)
+      copyQuoteBtn.addEventListener('click', () => {
+        if (!activeModalDay) return;
+        const data = DAYS_DATA[activeModalDay - 1];
+        const text = `Day ${data.day} — ${data.headline}: ${data.copy} (The Unofficial Customer Education Advent Calendar)`;
+
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copyBtnText.textContent = 'Copied!';
+          showToast('Quote copied to clipboard.');
+        } catch (err) {
+          showToast('Could not copy automatically — please copy from the card.');
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* ========================================================================
+         8. PREVIEW MODE & RESET PROGRESS
+         ======================================================================== */
+      previewToggleBtn.addEventListener('click', () => {
+        previewMode = !previewMode;
+        previewToggleBtn.setAttribute('aria-pressed', String(previewMode));
+        previewToggleBtn.textContent = previewMode ? 'Preview Mode: On' : 'Preview Mode: Off';
+        previewBannerEl.classList.toggle('active', previewMode);
+        if (previewMode) {
+          previewOpened = new Set(openedDoors);
+          showToast('Preview Mode enabled — all 24 doors unlocked for inspection.');
+        } else {
+          showToast('Preview Mode disabled — restored normal date locking.');
+          if (activeModalDay && (!isDateUnlocked(activeModalDay) || !openedDoors.has(activeModalDay))) {
+            closeModal();
+          }
+        }
+        renderGrid();
+      });
+
+      resetProgressBtn.addEventListener('click', () => {
+        if (!resetProgressBtn.classList.contains('confirm-danger')) {
+          resetProgressBtn.classList.add('confirm-danger');
+          resetProgressBtn.textContent = 'Click again to confirm reset';
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => {
+            resetProgressBtn.classList.remove('confirm-danger');
+            resetProgressBtn.textContent = 'Reset Progress';
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetConfirmTimer);
+        resetProgressBtn.classList.remove('confirm-danger');
+        resetProgressBtn.textContent = 'Reset Progress';
+        openedDoors.clear();
+        previewOpened.clear();
+        saveProgress();
+        renderGrid();
+        showToast('Progress reset. Back to Day 1!');
+      });
+
+      /* ========================================================================
+         9. GENTLE SNOWFALL & DAY 24 CELEBRATION BURST
+         ======================================================================== */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function initSnowfall() {
+        if (prefersReducedMotion) return;
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+
+        const flakes = Array.from({ length: 54 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.8,
+          vy: Math.random() * 0.55 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          o: Math.random() * 0.45 + 0.2
+        }));
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          flakes.forEach((f) => {
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+            if (f.x > w) f.x = 0;
+            if (f.x < 0) f.x = w;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(220, 236, 247, ${f.o})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(tick);
+        }
+        tick();
+      }
+
+      function triggerCelebrationBurst() {
+        if (prefersReducedMotion) return;
+        const canvas = document.getElementById('celebration-canvas');
+        const ctx = canvas.getContext('2d');
+        const w = (canvas.width = window.innerWidth);
+        const h = (canvas.height = window.innerHeight);
+        const colors = ['#DFC084', '#A9CDE8', '#F8F4EC', '#C9A461'];
+
+        const particles = Array.from({ length: 70 }, () => ({
+          x: w / 2,
+          y: h / 2,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 0.7) * 11,
+          size: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        }));
+
+        let frames = 0;
+        function animateBurst() {
+          ctx.clearRect(0, 0, w, h);
+          frames++;
+          let alive = false;
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.22;
+            p.alpha -= 0.015;
+            if (p.alpha > 0) {
+              alive = true;
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = p.color;
+              ctx.fillRect(p.x, p.y, p.size, p.size);
+            }
+          });
+          ctx.globalAlpha = 1;
+          if (alive && frames < 95) {
+            requestAnimationFrame(animateBurst);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+          }
+        }
+        animateBurst();
+      }
+
+      /* ========================================================================
+         10. INITIALIZE
+         ======================================================================== */
+      window.onload = function () {
+        loadProgress();
+        renderGrid();
+        initSnowfall();
+      };
+    })();
+  </script>
+</body>
+</html>
