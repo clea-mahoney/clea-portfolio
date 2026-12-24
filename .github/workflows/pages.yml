@@ -31,6 +31,7 @@ jobs:
           cp assets/clea-mahoney-headshot-no-banner.png assets/flowstack-cheat-sheet.pdf assets/flowstack-build-with-ai.txt _site/assets/
           cp call-evidence/index.html call-evidence/styles.css call-evidence/app.js call-evidence/week-engine.js call-evidence/sample-calls.txt call-evidence/workflow-rules.txt _site/call-evidence/
           cp -R flowstack-preview _site/
+          cp -R advent-calendar _site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
