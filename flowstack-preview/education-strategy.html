@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leading education and product adoption across 20+ products</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A 90-day plan for coordinating documentation and training, choosing which work to prioritize, and measuring whether customers complete key tasks.">
+  <style>
+    :root { --ink:#0f2229; --green:#0a5a48; --line:#ccd9d6; --muted:#3f4e54; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+    main { max-width:1100px; padding:28px 5% 50px; margin:auto; }
+    a, summary { color:var(--green); font-weight:600; text-underline-offset:4px; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #ab4324; outline-offset:2px; }
+    h1,h2,h3,p { margin:0; }
+    b,h1,h2,h3 { font-weight:600; }
+    h1 { font-size:clamp(34px,5vw,56px); line-height:1.06; letter-spacing:-.04em; margin:20px 0 16px; max-width:870px; text-wrap:balance; }
+    h1 span { color:var(--green); }
+    h2 { font-size:clamp(23px,3vw,29px); line-height:1.2; letter-spacing:-.03em; }
+    p { text-wrap:pretty; }
+    header p { max-width:85ch; }
+    .plan { margin:32px 0 44px; padding-bottom:32px; border-bottom:1px solid var(--line); }
+    .plan ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; margin:18px 0 0; list-style:none; }
+    .plan li { border-top:3px solid #3cc9a4; padding-top:12px; }
+    .plan h3 { color:var(--green); line-height:1.35; margin-bottom:7px; }
+    @media(min-width:901px) {
+      .plan ol { row-gap:0; }
+      .plan li { display:grid; grid-row:span 2; grid-template-rows:subgrid; align-content:start; }
+      .plan h3 { text-wrap:balance; }
+    }
+    .plan p { font-size:15px; }
+    .example { margin:12px 0 20px; max-width:82ch; }
+    .choice { display:grid; grid-template-columns:25% 1fr; gap:20px; padding:20px 22px; align-items:baseline; }
+    .choice h3 { color:var(--green); font-size:18px; line-height:1.35; }
+    .choice p { max-width:70ch; }
+    .priority { background:var(--ink); color:white; border-radius:10px; }
+    .priority h3 { color:#88e9cd; }
+    @media(max-width:640px) {
+      .choice { grid-template-columns:1fr; gap:6px; padding:16px; }
+      .plan { padding-bottom:22px; }
+    }
+    @media(max-width:900px) {
+      .plan ol,.steps { grid-template-columns:1fr; gap:14px; }
+      .plan li { border-top:1px solid var(--line); }
+      .plan li:first-child { border-top:3px solid #3cc9a4; }
+      .plan { margin:26px 0 32px; }
+      .steps { gap:4px; }
+    }
+    .lead { font-size:clamp(18px,2vw,21px); line-height:1.4; margin-bottom:12px; }
+    .more p { color:var(--muted); }
+    .back { font-size:14px; }
+    summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; min-height:48px; }
+    summary::-webkit-details-marker { display:none; }
+    .icon {
+      flex:none;
+      display:inline-grid;
+      place-items:center;
+      width:28px;
+      height:28px;
+      border:1px solid currentColor;
+      border-radius:50%;
+      line-height:1;
+    }
+    .icon::after { content:"+"; font-size:21px; }
+    summary:is(:hover,:focus-visible) .icon, details[open] > summary .icon {
+      background:var(--green);
+      color:white;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .icon.hint { animation: hint 0.8s ease-in-out; }
+      @keyframes hint {
+        0%, 100% { transform:scale(1); }
+        45%, 55% {
+          transform:scale(1.12);
+          background:#87eacb;
+          box-shadow:0 0 0 5px #e2f6ef;
+          color:var(--ink);
+        }
+      }
+    }
+    details[open] > summary .icon::after { content:"−"; }
+    .more summary { padding:12px 20px 12px 0; }
+    .more p { margin-bottom:12px; max-width:82ch; }
+    .more summary:hover { color:var(--ink); }
+    .more { border-top:1px solid var(--line); }
+    .more:last-child { border-bottom:1px solid var(--line); }
+    @media(max-width:850px) { .more summary { padding-right:4px; } }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    main { overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../work-samples.html#experiments" target="_blank" rel="noopener">Selected work <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+    <h1>Leading education and product adoption <span>across 20+ products</span></h1>
+    <p class="lead">How can we make the best use of our team’s capacity and help customers complete the tasks that matter to them?</p>
+  </header>
+  <section class="plan" aria-labelledby="first-90-days">
+    <h2 id="first-90-days">My first 90 days</h2>
+    <ol>
+      <li>
+        <h3>Days 1–30 · Learn how the team works</h3>
+        <p>I’d map how the team turns release notes into docs and training. Where are we asking Product the same questions twice? I’d also check which tasks we can track after training.</p>
+      </li>
+      <li>
+        <h3>Days 31–60 · Test a shared outline</h3>
+        <p>I’d ask a teammate who’s skeptical of AI to pick a tricky change and set the accuracy criteria. We’d use AI to draft one outline from approved notes, then check each step against the product.</p>
+      </li>
+      <li>
+        <h3>Days 61–90 · Decide what to keep</h3>
+        <p>Did the outline save time after fact-checking? Did more customers finish the task? I’d share what we could verify with leadership and recommend which changes to keep, revise, or drop.</p>
+      </li>
+    </ol>
+  </section>
+  <section aria-labelledby="priority">
+    <h2 id="priority">Which customer problem would we tackle first?</h2>
+    <p class="example"><b>Fictional example.</b> Next week’s release changes how planners schedule recurring inspections. To update the guide in time, we’d have to postpone an inventory reporting refresher that Customer Success requested.</p>
+    <div class="choice priority">
+      <h3>Update scheduling guidance first</h3>
+      <p>Support tried the familiar steps in a preview and booked only the first inspection. Experienced planners could easily miss the next one. I’d confirm the new steps with Product and add a before-and-after example to the guide showing how to verify the next date.</p>
+    </div>
+    <div class="choice">
+      <h3>Defer the refresher</h3>
+      <p>The reporting steps haven’t changed, and the current guide still works. I’d share it with Customer Success and revisit the request after launch. If a reporting issue puts month-end reconciliation at risk, I’d move it up.</p>
+    </div>
+    <details class="more">
+      <summary>How I’d check whether the change helped <span class="icon" aria-hidden="true"></span></summary>
+      <p>I’d ask Product if we can identify inspections due from the maintenance plan, including any that never got scheduled. If so, I’d compare the share with a work order in place by the due date before and after launch. The software and the guide changed together, so we couldn’t isolate the guide’s effect.</p>
+      <p>If that data isn’t available, I’d review cases with Support and ask Customer Success which workarounds still come up on calls. That would tell us what to investigate, but we couldn’t report an adoption rate.</p>
+    </details>
+    <details class="more">
+      <summary>How I’d set priorities across products <span class="icon" aria-hidden="true"></span></summary>
+      <p>I’d keep instructions for essential tasks current across every product. For additional training, I’d weigh how many customers are affected, what a missed task costs them, and how soon they need to act.</p>
+      <p>On one shared roadmap, I’d record why each project can wait, who will revisit it, and what would bring it forward.</p>
+    </details>
+  </section>
+</main>
+<script>
+  // Cue each visible disclosure once. Native summaries remain usable without motion or JS.
+  function hintAtDetails() {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!motion.matches || !('IntersectionObserver' in window)) return;
+
+    const icons = [...document.querySelectorAll('main summary .icon')];
+    const controller = new AbortController();
+    const options = {signal: controller.signal};
+    let next = 0;
+    let active = false;
+    const observer = new IntersectionObserver(advance, {threshold: [0, 0.95]});
+
+    function stop() {
+      controller.abort();
+      observer.disconnect();
+      icons.forEach(icon => icon.classList.remove('hint'));
+    }
+    function advance() {
+      if (active || controller.signal.aborted) return;
+      while (next < icons.length) {
+        const icon = icons[next];
+        const rect = icon.getBoundingClientRect();
+        if (rect.top >= 0 && rect.bottom > window.innerHeight) return;
+        observer.unobserve(icon);
+        next++;
+        if (rect.top < 0) continue;
+        active = true;
+        icon.addEventListener('animationend', () => {
+          icon.classList.remove('hint');
+          active = false;
+          advance();
+        }, {...options, once:true});
+        icon.classList.add('hint');
+        return;
+      }
+      stop();
+    }
+    for (const event of ['focusin', 'pointerdown', 'click']) {
+      document.querySelector('main').addEventListener(event, e => {
+        if (event !== 'pointerdown' || e.target.closest('summary, a')) stop();
+      }, options);
+    }
+    motion.addEventListener('change', stop, options);
+    window.addEventListener('pagehide', stop, options);
+    icons.forEach(icon => observer.observe(icon));
+  }
+  hintAtDetails();
+</script>
+</body>
+</html>
