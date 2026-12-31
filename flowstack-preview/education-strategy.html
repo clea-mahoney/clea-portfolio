@@ -124,10 +124,10 @@
       </li>
       <li>
         <h3>Days 61–90 · Decide what to keep</h3>
-        <p>I’d decide whether to use the walkthrough for other releases. I’d use task completion and error rates to recommend what to develop, maintain, or retire.</p>
+        <p>I’d keep the walkthrough if it reduced rework without sacrificing accuracy. I’d use task completion and error rates to recommend what to develop, maintain, or retire.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 61–90</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>If the walkthrough saved time without introducing mistakes, I’d document what worked and ask the team to try it on another release.</p>
+          <p>I’d compare total meeting hours and the number of corrections with a similar release. Before trying the walkthrough on another product, I’d document which questions still need a separate review.</p>
           <p>I’d flag other changes that could explain the results. For example, if Product simplified the same step we covered in a new guide, we couldn’t tell how much the guide helped.</p>
         </details>
       </li>
@@ -135,21 +135,23 @@
   </section>
   <section aria-labelledby="priority">
     <h2 id="priority">When does a release need more than updated docs?</h2>
-    <p class="example">I’d weigh how many people rely on a task, what a mistake would cost them, and how easily they’d notice it.</p>
+    <p class="example">I’d weigh how many customers rely on a task, the consequences of an error, and whether customers could catch and correct it before it disrupts their work.</p>
+    <p class="example">Suppose we’re reviewing a change to the way maintenance planners schedule equipment inspections. The current app books a year of monthly visits by default. In the next release, planners will need to select “Repeat” to book the full series.</p>
     <div class="choice">
-      <h3>A year of inspections or just one?</h3>
-      <p>Suppose a planner used to book a year of equipment inspections in one step. After an update, that step books just the first visit. The first date still appears on the calendar, so it’s easy to miss the change.</p>
+      <h3>The first booking still looks right</h3>
+      <p>A planner follows the familiar steps and sees January’s inspection on the calendar. Unless they check February, they may not realize the remaining visits are missing.</p>
     </div>
     <div class="choice priority">
-      <h3>Put the reminder in the product, at that step</h3>
+      <h3>Show the reminder before the planner saves</h3>
       <p>Planners who’ve booked recurring inspections before may never reopen the guide. I’d work with Product to show them this prompt the first time they schedule an inspection after the update. I’d also include it in the guide and a note for Customer Success to share.</p>
       <blockquote>“Scheduling a full year of inspections? You’ll now need to select ‘Repeat’ before saving. Check that the second inspection appears on your calendar.”</blockquote>
     </div>
     <details class="more">
       <summary>How I’d tell whether the reminder helped <span class="icon" aria-hidden="true"></span></summary>
-      <p>If Product can identify which planners needed to book recurring inspections after the update, I’d check what percentage of them booked the full series on their first try.</p>
-      <p>Among planners who set up another recurring plan, what percentage used “Repeat” again?</p>
-      <p>If Product tracks prompt views, I’d compare both measures for planners who saw the reminder and those who didn’t. More experienced planners might have found “Repeat” on their own. Without usage records, I’d ask Support about missed bookings. Those cases can reveal workarounds, but they can’t tell us how common they are.</p>
+      <p>I’d ask Product whether we can identify planners whose equipment requires monthly inspections, including anyone who booked just one visit. Of those planners, what percentage booked the full series on their first try?</p>
+      <p>Among planners who used “Repeat” and later needed to schedule another series, what percentage used it again?</p>
+      <p>If Product tracks prompt views, I’d compare those rates for planners who saw the reminder and those who didn’t. I’d check how often each group booked recurring inspections before the release. More experienced planners might have found “Repeat” on their own.</p>
+      <p>Without usage records, I’d review missed bookings with Support. Those cases can reveal where people get stuck, but they can’t tell us how often it happens.</p>
     </details>
     <details class="more">
       <summary>When I’d stick with documentation <span class="icon" aria-hidden="true"></span></summary>
