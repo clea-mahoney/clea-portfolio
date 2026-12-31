@@ -25,9 +25,9 @@
     .plan li { border-top:3px solid #3cc9a4; padding-top:12px; }
     .plan h3 { color:var(--green); line-height:1.35; margin-bottom:7px; }
     @media(min-width:901px) {
-      .plan ol { row-gap:0; }
-      .plan li { display:grid; grid-row:span 3; grid-template-rows:subgrid; align-content:start; }
-      .plan h3 { text-wrap:balance; }
+      .plan h3 { min-height:2.7em; text-wrap:balance; }
+      .plan h3 span { display:block; }
+      .plan h3 .separator { display:none; }
     }
     .plan p { font-size:15px; }
     .example { margin:12px 0 20px; max-width:82ch; }
@@ -87,7 +87,7 @@
     .more:last-child { border-bottom:1px solid var(--line); }
     @media(max-width:850px) { .more summary { padding-right:4px; } }
     .plan .more { border:0; margin-top:4px; }
-    .plan summary { padding:8px 0; font-size:15px; }
+    .plan summary { justify-content:flex-start; padding:8px 0; font-size:15px; }
     .plan .more p { margin:2px 0 10px; }
     .less, .plan details[open] .expand { display:none; }
     .plan details[open] .less { display:inline; }
@@ -105,7 +105,7 @@
     <h2 id="first-90-days">My first 90 days</h2>
     <ol>
       <li>
-        <h3>Days 1–30 · Learn how the team works</h3>
+        <h3><span>Days 1–30</span><span class="separator"> · </span><span>Learn how the team works</span></h3>
         <p>I’d work with the team to document how Technical Writing and Education plan for a release, identify where a change might help, and find out what we can already measure about post-training adoption.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 1–30</span></span><span class="icon" aria-hidden="true"></span></summary>
@@ -114,7 +114,7 @@
         </details>
       </li>
       <li>
-        <h3>Days 31–60 · Run two small tests</h3>
+        <h3><span>Days 31–60</span><span class="separator"> · </span><span>Run two small tests</span></h3>
         <p>I’d work with the team to test one change to a shared process. I’d also choose an education resource to test against a customer task, based on what we learn about where customers get stuck.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 31–60</span></span><span class="icon" aria-hidden="true"></span></summary>
@@ -123,7 +123,7 @@
         </details>
       </li>
       <li>
-        <h3>Days 61–90 · Set priorities</h3>
+        <h3><span>Days 61–90</span><span class="separator"> · </span><span>Set priorities</span></h3>
         <p>I’d recommend which process changes to keep. I’d use adoption data, the consequences of customer errors, and team capacity to show leadership which education requests to prioritize and which can wait.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 61–90</span></span><span class="icon" aria-hidden="true"></span></summary>
