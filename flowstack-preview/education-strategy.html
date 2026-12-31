@@ -11,11 +11,11 @@
     * { box-sizing:border-box; }
     body { margin:0; color:var(--ink); background:#fff; font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
     main { max-width:1100px; padding:28px 5% 50px; margin:auto; }
-    a, summary { color:var(--green); font-weight:600; text-underline-offset:4px; }
-    a:focus-visible, summary:focus-visible { outline:3px solid #ab4324; outline-offset:2px; }
+    summary { color:var(--green); font-weight:600; text-underline-offset:4px; }
+    summary:focus-visible { outline:3px solid #ab4324; outline-offset:2px; }
     h1,h2,h3,p { margin:0; }
     b,h1,h2,h3 { font-weight:600; }
-    h1 { font-size:clamp(34px,5vw,56px); line-height:1.06; letter-spacing:-.04em; margin:20px 0 16px; max-width:870px; text-wrap:balance; }
+    h1 { font-size:clamp(34px,5vw,56px); line-height:1.06; letter-spacing:-.04em; margin:8px 0 16px; max-width:870px; text-wrap:balance; }
     h1 span { color:var(--green); }
     h2 { font-size:clamp(23px,3vw,29px); line-height:1.2; letter-spacing:-.03em; }
     p { text-wrap:pretty; }
@@ -36,6 +36,8 @@
     .choice p { max-width:70ch; }
     .priority { background:var(--ink); color:white; border-radius:10px; }
     .priority h3 { color:#88e9cd; }
+    .priority { margin-bottom:20px; }
+    blockquote { grid-column:-2/-1; border-left:3px solid #88e9cd; padding-left:16px; margin:0; }
     @media(max-width:640px) {
       .choice { grid-template-columns:1fr; gap:6px; padding:16px; }
       .plan { padding-bottom:22px; }
@@ -48,7 +50,6 @@
     }
     .lead { font-size:clamp(18px,2vw,21px); line-height:1.4; margin-bottom:12px; }
     .more p { color:var(--muted); }
-    .back { font-size:14px; }
     summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; min-height:48px; }
     summary::-webkit-details-marker { display:none; }
     .icon {
@@ -97,7 +98,6 @@
 <body>
 <main>
   <header>
-    <a class="back" href="../work-samples.html#experiments" target="_blank" rel="noopener">Selected work <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
     <h1>Leading education and product adoption <span>across 20+ products</span></h1>
     <p class="lead">How can we make the best use of our team’s capacity and help customers complete the tasks that matter to them?</p>
   </header>
@@ -106,50 +106,55 @@
     <ol>
       <li>
         <h3>Days 1–30 · Learn how the team works</h3>
-        <p>I’d map how we turn release notes into docs and training, then check which customer tasks we can track after launch.</p>
+        <p>I’d map how the team writes guides and builds training, where we duplicate effort, and how we measure changes in customer behavior.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 1–30</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>I’d ask the team where we chase the same answers twice. For one recent release, I’d record hours spent on drafts and corrections. I’d also ask Support which steps still confuse people after training.</p>
+          <p>I’d start with one recent release and ask the team what’s working well, what’s taking longer than it should, and what they’d change.</p>
+          <p>I’d also review product usage trends, training records, support tickets, and feedback from customer-facing colleagues. Where can we already see customers doing something differently?</p>
         </details>
       </li>
       <li>
-        <h3>Days 31–60 · Test a shared outline</h3>
-        <p>We’d try one outline for docs and training. I’d use a recurring Support question to pick a step that needs a better example.</p>
+        <h3>Days 31–60 · Run two small experiments</h3>
+        <p>I’d test one way to reduce rework and check whether a change to a guide, in-app tip, or course helped customers use the product differently.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 31–60</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>I’d invite a teammate who’s skeptical of AI to choose a tricky change and define what the outline must get right. We’d draft it with AI from approved notes and verify each step in the product before publishing.</p>
+          <p>If Technical Writing and Education are gathering the same information separately, I’d test a shared product walkthrough. I’d involve someone skeptical of the change in defining what a successful pilot looks like.</p>
+          <p>We’d identify what we expected customers to do differently and compare their behavior before and after the update, where the data allows.</p>
         </details>
       </li>
       <li>
-        <h3>Days 61–90 · Decide what to keep</h3>
-        <p>I’d report whether we saved time without losing accuracy and what we know about customers completing the task.</p>
+        <h3>Days 61–90 · Decide what to expand</h3>
+        <p>I’d show leadership whether we reduced rework without losing accuracy, what changed for customers, and where I’d invest next.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 61–90</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>I’d compare drafting and review hours with a similar release. If the AI draft introduced errors, I’d try the same outline without AI. Where usage data is available, I’d check whether customers repeated the task when it came due.</p>
+          <p>I’d document improvements worth repeating and involve the team in introducing them across other products.</p>
+          <p>Did customers adopt a new feature, complete a task more consistently, or make fewer errors? At each roadmap review, I’d share the results and recommend what to develop, maintain, or retire.</p>
         </details>
       </li>
     </ol>
   </section>
   <section aria-labelledby="priority">
     <h2 id="priority">When does a release need more than updated docs?</h2>
-    <p class="example">I’d give extra attention to changes that make a familiar task easy to get wrong. Suppose a planner who used to schedule a year of equipment inspections in one step now has to select “Repeat.” The first inspection still appears on the calendar, so the planner may never realize the rest are missing.</p>
-    <div class="choice priority">
-      <h3>Focus on experienced planners</h3>
-      <p>People who know the old steps by heart have little reason to reopen the guide. I’d ask Product to confirm the new behavior and work with Customer Success on a short before-and-after example for teams that schedule recurring inspections.</p>
-    </div>
+    <p class="example">I’d keep instructions for essential tasks current across every product. To decide where to spend extra time, I’d weigh how many people rely on a task, what a mistake would cost them, and how easily they’d notice it.</p>
     <div class="choice">
-      <h3>Keep routine changes in the docs</h3>
-      <p>If the same release renames a report but leaves the steps and results intact, I’d update the instructions and make the old name searchable. If Support reports that people still can’t find it, I’d check the search results with Product.</p>
+      <h3>A year of inspections or just one?</h3>
+      <p>Suppose a planner used to book a year of equipment inspections in one step. After an update, that step books just the first visit. The first date still appears on the calendar, so it’s easy to miss the change.</p>
+    </div>
+    <div class="choice priority">
+      <h3>Reach experienced planners before launch</h3>
+      <p>A planner who knows the old steps may never reopen the guide. I’d confirm the change with Product and give Customer Success a short note to share.</p>
+      <blockquote>“Scheduling a full year of inspections? You’ll now need to select ‘Repeat’ before saving. Check that the second inspection appears on your calendar.”</blockquote>
     </div>
     <details class="more">
-      <summary>How I’d check for scheduling gaps <span class="icon" aria-hidden="true"></span></summary>
-      <p>I’d ask Product whether we can use equipment service plans to identify every inspection due, including ones nobody scheduled. If so, I’d compare the percentage with a work order by the due date before and after launch. That would tell us whether scheduling gaps grew or shrank. It wouldn’t tell us how much the example helped.</p>
-      <p>If that data isn’t available, I’d review cases with Support and ask Customer Success which workarounds still come up on calls. That would tell us what to investigate, but we couldn’t report an adoption rate.</p>
+      <summary>How I’d tell whether the reminder helped <span class="icon" aria-hidden="true"></span></summary>
+      <p>If Product can identify plans that require recurring inspections, I’d check how often planners booked the full series on the first try. When those planners set up another plan, did they use “Repeat” again?</p>
+      <p>If Customer Success records who received the reminder, I’d compare those rates for planners who received it and those who didn’t. Differences in experience could also explain a gap.</p>
+      <p>Without those records, I’d ask Support what planners did when the second inspection was missing. Those cases can reveal workarounds, but they can’t tell us how common they are.</p>
     </details>
     <details class="more">
-      <summary>How I’d set priorities across products <span class="icon" aria-hidden="true"></span></summary>
-      <p>I’d ask product leads to flag changes to familiar tasks before release. We’d compare how many customers depend on each task, what an error would cost them, and how quickly they could spot and correct it.</p>
-      <p>I’d publish the team’s roadmap with the reason for each decision. For work we defer, I’d name an owner, a review date, and what would bring it forward.</p>
+      <summary>When I’d stick with documentation <span class="icon" aria-hidden="true"></span></summary>
+      <p>If a report gets a new name but works the same way, I’d include both names in the guide so people can find it with either search term.</p>
+      <p>I’d put a review date on our roadmap. If Support still hears that people can’t find the report, the guide’s owner and Product could check where those searches lead.</p>
     </details>
   </section>
 </main>
@@ -193,7 +198,7 @@
     }
     for (const event of ['focusin', 'pointerdown', 'click']) {
       document.querySelector('main').addEventListener(event, e => {
-        if (event !== 'pointerdown' || e.target.closest('summary, a')) stop();
+        if (event !== 'pointerdown' || e.target.closest('summary')) stop();
       }, options);
     }
     motion.addEventListener('change', stop, options);
