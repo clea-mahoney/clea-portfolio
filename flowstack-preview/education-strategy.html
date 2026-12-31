@@ -106,57 +106,57 @@
     <ol>
       <li>
         <h3>Days 1–30 · Learn how the team works</h3>
-        <p>I’d map how the team plans, creates, and maintains customer enablement resources and find out how we measure post-training adoption.</p>
+        <p>I’d document how Technical Writing and Education plan for a release and find out what we can already measure about post-training adoption.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 1–30</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>I’d ask Technical Writing and Education how they decide which releases call for updates to technical documentation, in-app guidance, courses, or webinars. Where would a change to that process save the most time?</p>
-          <p>I’d check whether we can connect learning records to product usage and compare patterns in support tickets with what customer-facing colleagues hear on calls.</p>
+          <p>I’d start with a recent release. How did we decide what to update across technical documentation, in-app guidance, courses, and webinars? Where would a change save the team the most time?</p>
+          <p>I’d check whether learning records can be linked to product usage. I’d also compare support tickets with what customer-facing colleagues hear on calls.</p>
         </details>
       </li>
       <li>
         <h3>Days 31–60 · Run two small tests</h3>
-        <p>I’d work with the team to simplify one shared process. I’d also check whether customers completed a task more consistently after we updated the guidance.</p>
+        <p>I’d work with the team to simplify one shared process and check whether customers made fewer mistakes after we updated an enablement resource.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 31–60</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>I’d invite someone skeptical of the change to help design the test and define success. If the team wanted to try AI, we’d agree on what needs human review and count the time spent checking its work.</p>
-          <p>If Product tracks task completion, we’d compare results before and after the update and check what else changed in the product. Otherwise, we’d ask Support which steps still cause confusion.</p>
+          <p>I’d ask a teammate who’s skeptical of the change to help define a fair test. If we tried AI, we’d agree on what needs human review and count the time we spent checking its work.</p>
+          <p>If Product tracks attempts and errors, I’d compare error rates before and after the update. Otherwise, I’d review cases with Support to identify where customers still get stuck.</p>
         </details>
       </li>
       <li>
-        <h3>Days 61–90 · Decide what to keep</h3>
-        <p>I’d report whether we saved time without sacrificing quality. I’d use adoption data to recommend what to develop, maintain, or retire.</p>
+        <h3>Days 61–90 · Set priorities</h3>
+        <p>I’d recommend which process changes to keep. I’d use adoption data and team capacity to show leadership what belongs on the customer education roadmap and what can wait.</p>
         <details class="more">
           <summary><span><span class="expand">More details</span><span class="less">Fewer details</span><span class="sr"> for days 61–90</span></span><span class="icon" aria-hidden="true"></span></summary>
-          <p>Did we save time overall or just shift work to someone else? I’d review the results with the team and agree on which changes to make standard practice.</p>
-          <p>I’d bring leadership a proposed customer education roadmap. For each new commitment, I’d explain which customer need it addresses, what would wait, and when we’d revisit that decision.</p>
+          <p>Did we save time without sacrificing accuracy or shifting work to someone else? If the change worked, I’d document it with the team and try it on another product.</p>
+          <p>I’d use task completion and error rates to recommend what to develop, maintain, or retire. If Product changed the workflow at the same time, I’d flag that we can’t isolate the impact of education.</p>
         </details>
       </li>
     </ol>
   </section>
   <section aria-labelledby="priority">
-    <h2 id="priority">When does a release need more than updated documentation?</h2>
+    <h2 id="priority">When do experienced customers need extra support?</h2>
+    <p class="example">On beta calls, I learned that the people who know a product best can have the hardest time when a familiar workflow changes. Before customers move to a new platform, I’d ask product owners which familiar steps now lead to a different result.</p>
     <p class="example">I’d weigh how many customers rely on a task, the consequences of an error, and whether customers could catch and correct it before it disrupts their work.</p>
-    <p class="example">Suppose we’re reviewing a change to the way maintenance planners schedule equipment inspections. The current app books a year of monthly visits by default. In the next release, planners will need to select “Repeat” to book the full series.</p>
     <div class="choice">
-      <h3>The first booking still looks right</h3>
-      <p>A planner follows the familiar steps and sees January’s inspection on the calendar. Unless they check February, they may not realize the remaining visits are missing.</p>
+      <h3>A change that’s easy to miss</h3>
+      <p>Suppose a maintenance planner’s old system booked a year of monthly inspections by default. On the new platform, the same steps book just one visit. January’s inspection appears as expected, so the planner may not notice the gap until February’s inspection is overdue.</p>
     </div>
     <div class="choice priority">
       <h3>Show the reminder before the planner saves</h3>
-      <p>Planners who’ve booked recurring inspections before may never reopen the guide. I’d check with Product whether we can show them this prompt the first time they schedule an inspection after the update. I’d also include the reminder in the guide and a note for Customer Success to share.</p>
+      <p>A planner who knows the steps by heart may never open the new guide. If Product can identify planners who scheduled recurring inspections in the old system, I’d show them this prompt the first time they schedule one on the new platform. I’d include the same message in the guide and give Customer Success a version to share.</p>
       <blockquote>“Scheduling a full year of inspections? You’ll now need to select ‘Repeat’ before saving. Check that the second inspection appears on your calendar.”</blockquote>
     </div>
     <details class="more">
       <summary>How I’d tell whether the reminder helped <span class="icon" aria-hidden="true"></span></summary>
       <p>I’d ask Product whether we can identify planners whose equipment requires monthly inspections, including anyone who booked just one visit. Of those planners, what percentage booked the full series on their first try?</p>
       <p>Among planners who used “Repeat” and later needed to schedule another series, what percentage used it again?</p>
-      <p>If we can identify similar planners who did and didn’t see the prompt, I’d compare their results. I’d check how often each group booked recurring inspections before the release. More experienced planners might have found “Repeat” on their own.</p>
+      <p>If Product records who saw the prompt, I’d compare planners with similar scheduling experience who did and didn’t see it. I’d also check whether longtime customers missed the new step more often than first-time users.</p>
       <p>Without usage records, I’d look for examples of missed bookings in Support cases. Those examples could tell us what went wrong, but not how often.</p>
     </details>
     <details class="more">
       <summary>When I’d stick with documentation <span class="icon" aria-hidden="true"></span></summary>
       <p>If a report gets a new name but works the same way, I’d include both names in the guide so people can find it with either search term.</p>
-      <p>I’d check whether searches for the old name lead to the updated guide. If people still can’t find the report, I’d bring those examples to Product.</p>
+      <p>I’d put a review date on the roadmap and ask the guide’s owner to check searches for the old name. If customers still can’t find the report, I’d bring those examples to Product.</p>
     </details>
   </section>
 </main>
